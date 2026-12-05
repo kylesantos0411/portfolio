@@ -1,1494 +1,1186 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description"
-    content="Kyle Santos is an Electronics Engineering graduate building embedded systems, computer vision workflows, cross-platform apps, and enterprise workflow automation.">
-  <meta name="keywords"
-    content="Kyle Santos, electronics engineering, embedded systems, software development, ServiceNow, computer vision, YOLOv11, ESP32, KKB Snap, MICROTECT">
-  <meta name="author" content="Kyle Santos">
-
-  <!-- Security: Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com; frame-ancestors 'none'; object-src 'none';">
-
-  <!-- SEO: Canonical -->
-  <link rel="canonical" href="https://kylesantos0411.github.io/portfolio/">
-
-  <title>Kyle Santos | Embedded Systems, Computer Vision and Software</title>
-
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%230f1110'/%3E%3Cpath d='M18 32h26v10H18zm38 0h26v10H56zM18 58h26v10H18zm38 0h26v10H56z' fill='%23e45d3f'/%3E%3Cpath d='M45 18h10v64H45z' fill='%2345c6a6'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23f7f4ee'/%3E%3C/svg%3E">
-
+  <meta
+    name="description"
+    content="Kyle Santos, full-stack, AI, and electronics engineer. Projects: Appearo, Pegfuffins Order System, MICROTECT, TopNotchRN, ECEBoardPal, HerCare, and Log Pose TCG."
+  >
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Kyle Santos | Systems, AI &amp; Electronics Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-  <div class="site-shell">
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- 0. INTERACTIVE CUTOUT INTRO PRELOADER WITH PEEL ME CORNER -->
+  <div class="preloader" id="loader" role="dialog" aria-modal="true" aria-label="Kyle Santos portfolio intro">
+    <div class="preloader__center">
+      <div class="preloader__word" aria-label="KYLE">
+        <span class="preloader__tile preloader__tile--basalt preloader__tile--1">K</span>
+        <span class="preloader__tile preloader__tile--concrete preloader__tile--2">Y</span>
+        <span class="preloader__tile preloader__tile--oxide preloader__tile--3">L</span>
+        <span class="preloader__tile preloader__tile--basalt preloader__tile--4 preloader__tile--curled">E</span>
+      </div>
+    </div>
 
-    <nav class="nav" id="navbar">
-      <div class="container nav__container">
-        <a href="#top" class="nav__logo" aria-label="Kyle Santos home">
-          <span class="nav__mark">KS</span>
-          <span class="nav__wordmark">Kyle Santos</span>
-        </a>
+    <div class="preloader__bottom">
+      <span class="preloader__count tabular" id="loaderProgress">000</span>
+      <button type="button" class="preloader__skip" id="skipLoaderBtn">Skip intro</button>
+      <div class="preloader__peel-hint" aria-hidden="true">
+        <span class="peel-badge">PEEL ME</span>
+        <svg class="peel-arrow" viewBox="0 0 46 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8 C 20 6, 32 14, 38 30"/>
+          <path d="M31 27 L 39 32 L 42 23"/>
+        </svg>
+      </div>
+    </div>
 
-        <ul class="nav__links" id="navLinks">
-          <li><a href="#credentials" class="nav__link">Credentials</a></li>
-          <li><a href="#about" class="nav__link">About</a></li>
-          <li><a href="projects.html" class="nav__link">Projects</a></li>
-          <li><a href="#experience" class="nav__link">Experience</a></li>
-          <li><a href="#skills" class="nav__link">Skills</a></li>
-          <li><a href="#resume" class="nav__link">Resume</a></li>
-          <li><a href="#contact" class="nav__link">Contact</a></li>
+    <button type="button" class="peel-corner" id="peelCornerBtn" aria-label="Peel corner to enter portfolio">
+      <span class="peel-corner__fold" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- RIGHT-EDGE FINE-POINTER SCROLL RAIL -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__thumb" id="scrollRailThumb"></div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-sticker" aria-label="Kyle Santos home">
+        KYLE<span class="brand-sticker__dot">.</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#activity">Activity</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#credentials">Recognition</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
+      </nav>
 
-        <div class="nav__actions">
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                d="M12 3v2.25M12 18.75V21M4.22 4.22l1.6 1.6M18.18 18.18l1.6 1.6M3 12h2.25M18.75 12H21M4.22 19.78l1.6-1.6M18.18 5.82l1.6-1.6M12 16.25a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z" />
-            </svg>
-            <svg class="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" fill="none"
-              viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                d="M21 12.8A8.8 8.8 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z" />
-            </svg>
-          </button>
-
-          <a href="mailto:kylesantos0411@gmail.com" class="btn btn--primary">Email Kyle</a>
-
-          <button class="nav__mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <aside class="portfolio-sidebar" id="portfolioSidebar" aria-label="Portfolio sidebar">
-      <div class="portfolio-sidebar__rail" aria-label="Quick actions">
-        <button type="button" class="portfolio-sidebar__icon-button" data-sidebar-toggle
-          aria-label="Open portfolio menu" aria-expanded="false" aria-controls="portfolioSidebarDrawer"
-          title="Portfolio menu">
-          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-            <rect x="4" y="5" width="16" height="14" rx="2"></rect>
-            <path d="M10 5v14"></path>
+      <div class="header-actions">
+        <button type="button" class="stk-btn stk-btn--oxide stk-btn--sm" data-open-contact>Let's talk</button>
+        <button
+          type="button"
+          class="menu-circle-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
-        </button>
-
-        <button type="button" class="portfolio-sidebar__icon-button" data-sidebar-toggle
-          aria-label="Open project shortcuts" aria-expanded="false" aria-controls="portfolioSidebarDrawer"
-          title="Project shortcuts">
-          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-            <path d="M4 20h16"></path>
-            <path d="M6 16.5 16.8 5.7a2.1 2.1 0 0 1 3 3L9 19l-4 1Z"></path>
-          </svg>
-        </button>
-
-        <a href="projects.html#projectSearch" class="portfolio-sidebar__icon-button" aria-label="Search projects"
-          title="Search projects">
-          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5"></circle>
-            <path d="m16 16 4 4"></path>
-          </svg>
-        </a>
-
-        <a href="#contact" class="portfolio-sidebar__icon-button" aria-label="Go to contact" title="Contact">
-          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-            <path d="M5 17.5 4 21l3.8-1A8.2 8.2 0 1 0 5 17.5Z"></path>
-          </svg>
-        </a>
-
-        <button type="button" class="portfolio-sidebar__avatar" data-sidebar-toggle
-          aria-label="Open Kyle Santos portfolio menu" aria-expanded="false" aria-controls="portfolioSidebarDrawer"
-          title="Kyle Santos">
-          KS
         </button>
       </div>
+    </div>
+  </header>
 
-      <div class="portfolio-sidebar__drawer" id="portfolioSidebarDrawer">
-        <div class="portfolio-sidebar__header">
-          <span class="portfolio-sidebar__brand-mark">KS</span>
-          <div>
-            <strong>Kyle Santos</strong>
-            <span>Portfolio shortcuts</span>
-          </div>
-          <button type="button" class="portfolio-sidebar__collapse" data-sidebar-toggle
-            aria-label="Collapse portfolio menu" aria-expanded="false" aria-controls="portfolioSidebarDrawer">
-            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-              <rect x="4" y="5" width="16" height="14" rx="2"></rect>
-              <path d="M10 5v14"></path>
-            </svg>
-          </button>
-        </div>
-
-        <nav class="portfolio-sidebar__nav" aria-label="Portfolio menu">
-          <a href="projects.html" class="portfolio-sidebar__item">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M4 6.5h6l1.6 2H20v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"></path>
-              </svg>
-            </span>
-            Projects
-          </a>
-
-          <button type="button" class="portfolio-sidebar__item" data-feature-open="microtect">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M4 5h4M4 5v4M20 5h-4M20 5v4M4 19h4M4 19v-4M20 19h-4M20 19v-4"></path>
-                <circle cx="10" cy="10" r="2.4"></circle>
-                <circle cx="15.5" cy="14.5" r="1.8"></circle>
-              </svg>
-            </span>
-            MICROTECT
-          </button>
-
-          <button type="button" class="portfolio-sidebar__item" data-feature-open="hercare">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <rect x="7" y="3" width="10" height="18" rx="2.2"></rect>
-                <path d="M12 13.2s-3.2-1.9-3.2-4.2A1.9 1.9 0 0 1 12 7.6 1.9 1.9 0 0 1 15.2 9c0 2.3-3.2 4.2-3.2 4.2Z">
-                </path>
-              </svg>
-            </span>
-            HerCare
-          </button>
-
-          <button type="button" class="portfolio-sidebar__item" data-feature-open="kkbsnap">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <path d="M8 5v14M3 9h18M3 15h18"></path>
-                <circle cx="17" cy="12" r="1.5"></circle>
-              </svg>
-            </span>
-            KKB Snap
-          </button>
-
-          <button type="button" class="portfolio-sidebar__item" data-feature-open="sentia">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M12 2a8 8 0 0 0-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 0 0-8-8z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </span>
-            SENTIA AI
-          </button>
-
-          <button type="button" class="portfolio-sidebar__item" data-feature-open="log-pose-tcg">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </span>
-            Log Pose TCG
-          </button>
-
-          <button type="button" class="portfolio-sidebar__item" data-feature-open="nfc-card">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
-                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
-                <line x1="12" y1="3" x2="12" y2="5"></line>
-              </svg>
-            </span>
-            TapAndGo NFC
-          </button>
-
-          <a href="#resume" class="portfolio-sidebar__item">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M7 3h7l3 3v15H7Z"></path>
-                <path d="M14 3v4h4M9 12h6M9 16h6"></path>
-              </svg>
-            </span>
-            Resume
-          </a>
-
-          <a href="#contact" class="portfolio-sidebar__item">
-            <span class="portfolio-sidebar__item-icon">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M4 6h16v12H4Z"></path>
-                <path d="m4 7 8 6 8-6"></path>
-              </svg>
-            </span>
-            Contact
-          </a>
-        </nav>
-
-        <div class="portfolio-sidebar__section">
-          <span class="portfolio-sidebar__section-label">Featured work</span>
-          <button type="button" class="portfolio-sidebar__project" data-feature-open="microtect">
-            <strong>MICROTECT</strong>
-            <span>AI hardware capstone</span>
-          </button>
-          <button type="button" class="portfolio-sidebar__project" data-feature-open="hercare">
-            <strong>HerCare</strong>
-            <span>Personal mobile app</span>
-          </button>
-          <button type="button" class="portfolio-sidebar__project" data-feature-open="kkbsnap">
-            <strong>KKB Snap</strong>
-            <span>Receipt-splitting app MVP</span>
-          </button>
-          <button type="button" class="portfolio-sidebar__project" data-feature-open="sentia">
-            <strong>SENTIA</strong>
-            <span>Offline AI desktop app</span>
-          </button>
-          <button type="button" class="portfolio-sidebar__project" data-feature-open="log-pose-tcg">
-            <strong>Log Pose TCG</strong>
-            <span>One Piece card tracker & prices</span>
-          </button>
-          <button type="button" class="portfolio-sidebar__project" data-feature-open="nfc-card">
-            <strong>TapAndGo NFC Platform</strong>
-            <span>Smart Google review cards & site</span>
-          </button>
-        </div>
-      </div>
-    </aside>
-
-    <div class="feature-popout" id="featurePopout" hidden>
-      <button type="button" class="feature-popout__scrim" data-feature-close
-        aria-label="Close featured project popout"></button>
-
-      <section class="feature-popout__panel" role="dialog" aria-modal="true" aria-labelledby="featurePopoutTitle">
-        <button type="button" class="feature-popout__close" data-feature-close
-          aria-label="Close featured project popout">
-          <span aria-hidden="true">x</span>
-        </button>
-
-        <article class="feature-popout__content is-active" data-feature-content="microtect">
-          <div class="feature-popout__header">
-            <p class="section__eyebrow">Featured capstone</p>
-            <h2 id="featurePopoutTitle">MICROTECT: AI-assisted microplastic detection.</h2>
-            <p>
-              Automated optical detector for rock salt screening using Raspberry Pi image capture,
-              YOLOv11 detection, a result UI, and generated reports.
-            </p>
-          </div>
-
-          <div class="feature-popout__grid">
-            <div class="feature-popout__copy">
-              <dl class="feature-popout__facts">
-                <div>
-                  <dt>Problem</dt>
-                  <dd>Manual microscopy can be slow, inconsistent, and hard to repeat.</dd>
-                </div>
-                <div>
-                  <dt>System</dt>
-                  <dd>Sample tray, camera, Raspberry Pi 5, YOLOv11 model, touchscreen UI, and report output.</dd>
-                </div>
-                <div>
-                  <dt>Measured result</dt>
-                  <dd>69.71% mean detection consistency, precision 0.826, and mAP@50 of 0.814.</dd>
-                </div>
-              </dl>
-
-              <div class="feature-popout__actions">
-                <a href="projects.html?project=microtect" class="inline-link" data-feature-close>View project card</a>
-                <a href="assets/papers/microtect-research-paper-may-2026.pdf" target="_blank" rel="noreferrer" class="inline-link">
-                  Open final paper
-                </a>
-                <a href="https://github.com/kylesantos0411/MICROTECT" target="_blank" rel="noreferrer"
-                  class="inline-link">
-                  Open repository
-                </a>
-              </div>
-            </div>
-
-            <figure class="feature-popout__hero-image">
-              <img src="assets/images/microtect/microtect-3d-render-transparent.png"
-                alt="Transparent-background 3D render of the MICROTECT prototype enclosure" width="1406" height="1643">
-            </figure>
-          </div>
-
-          <div class="feature-popout__media-grid" aria-label="MICROTECT evidence screenshots">
-            <figure>
-              <img src="assets/images/microtect/microtect-detection-ui.png" alt="MICROTECT detection UI output"
-                width="1366" height="822">
-              <figcaption>Detection UI</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/microtect/microtect-3d-perspective.jpg" alt="MICROTECT 3D perspective view"
-                width="817" height="501">
-              <figcaption>3D enclosure</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/microtect/microtect-3d-cutaway.jpg" alt="MICROTECT internal layout cutaway view"
-                width="873" height="491">
-              <figcaption>Internal layout</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="feature-popout__content" data-feature-content="kkbsnap" hidden>
-          <div class="feature-popout__header">
-            <p class="section__eyebrow">Mobile app MVP</p>
-            <h2>KKB Snap: a practical receipt-splitting app.</h2>
-            <p>
-              A cross-platform receipt-splitting app with receipt scanning, live item claiming,
-              proportional bill calculation, and GCash or Maya payment handoff.
-            </p>
-          </div>
-
-          <div class="feature-popout__grid">
-            <div class="feature-popout__copy">
-              <dl class="feature-popout__facts">
-                <div>
-                  <dt>Status</dt>
-                  <dd>Working MVP with host and guest flows.</dd>
-                </div>
-                <div>
-                  <dt>Stack</dt>
-                  <dd>TypeScript, React Native, Expo, Supabase PostgreSQL, Realtime, and Mindee OCR.</dd>
-                </div>
-                <div>
-                  <dt>Product goal</dt>
-                  <dd>Make group receipt splitting faster, clearer, and easier to settle.</dd>
-                </div>
-              </dl>
-
-              <div class="feature-popout__actions">
-                <a href="projects.html?project=kkb-snap" class="inline-link" data-feature-close>View project card</a>
-                <a href="https://github.com/kylesantos0411/KKB-Snap" target="_blank" rel="noreferrer"
-                  class="inline-link">Open repository</a>
-              </div>
-            </div>
-
-            <figure class="feature-popout__phone">
-              <img src="assets/images/kkb-snap/kkb-dashboard.png"
-                alt="KKB Snap Kindle-inspired host dashboard with create, join, and wallet actions" width="430" height="844">
-            </figure>
-          </div>
-
-          <div class="feature-popout__phone-grid" aria-label="Actual KKB Snap app screens">
-            <figure>
-              <img src="assets/images/kkb-snap/kkb-dashboard.png"
-                alt="KKB Snap host dashboard with create, join, and wallet actions" width="430" height="844">
-              <figcaption>Host dashboard</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/kkb-snap/kkb-splits.png"
-                alt="KKB Snap split library showing active and settled group tabs" width="430" height="844">
-              <figcaption>Split library</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/kkb-snap/kkb-wallet.png"
-                alt="KKB Snap wallet settings with separate GCash and Maya receive details" width="430" height="844">
-              <figcaption>Wallet settings</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="feature-popout__content" data-feature-content="hercare" hidden>
-          <div class="feature-popout__header">
-            <p class="section__eyebrow">Personal software project</p>
-            <h2>HerCare: care routines in a simple mobile flow.</h2>
-            <p>
-              A soft, supportive care companion app built with React, TypeScript, Vite, Capacitor
-              Android, and Supabase for shift planning, wellness tracking, partner check-ins, and
-              a gentle study timer.
-            </p>
-          </div>
-
-          <div class="feature-popout__grid">
-            <div class="feature-popout__copy">
-              <dl class="feature-popout__facts">
-                <div>
-                  <dt>Product goal</dt>
-                  <dd>Support long and draining shifts with one calm place for care routines, partner updates, and study
-                    focus.</dd>
-                </div>
-                <div>
-                  <dt>Interface focus</dt>
-                  <dd>Clear daily actions, calm hierarchy, mobile-first layout, and quick status checks.</dd>
-                </div>
-                <div>
-                  <dt>Proof of work</dt>
-                  <dd>Frontend structure, reusable components, Android packaging, Supabase-backed sharing, and product
-                    thinking.</dd>
-                </div>
-              </dl>
-
-              <div class="feature-popout__actions">
-                <a href="projects.html?project=hercare" class="inline-link" data-feature-close>View project card</a>
-                <a href="https://github.com/kylesantos0411/HerCare" target="_blank" rel="noreferrer"
-                  class="inline-link">
-                  Open HerCare repository
-                </a>
-              </div>
-            </div>
-
-            <figure class="feature-popout__phone">
-              <img src="assets/images/hercare/hercare-home-private-blur.png"
-                alt="Actual HerCare home screen with shift and partner check-in interface" width="414" height="896">
-            </figure>
-          </div>
-
-          <div class="feature-popout__phone-grid" aria-label="Actual HerCare app screens">
-            <figure>
-              <img src="assets/images/hercare/hercare-wellness-private-blur.png" alt="Actual HerCare wellness screen"
-                width="414" height="896">
-              <figcaption>Wellness</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/hercare/hercare-meals-private-blur.png" alt="Actual HerCare meals screen"
-                width="414" height="896">
-              <figcaption>Meals</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/hercare/hercare-for-you-private-blur.png"
-                alt="Actual HerCare support cards screen" width="414" height="896">
-              <figcaption>For You</figcaption>
-            </figure>
-          </div>
-        </article>
-
-
-
-        <article class="feature-popout__content" data-feature-content="sentia" hidden>
-          <div class="feature-popout__header">
-            <p class="section__eyebrow">AI Desktop Application</p>
-            <h2>SENTIA: private, local engineering AI assistant.</h2>
-            <p>
-              A privacy-first desktop AI assistant powered by Google Gemma 3 via Ollama, featuring
-              domain-specific circuit solvers, persistent memory, and secure OS system control.
-            </p>
-          </div>
-
-          <div class="feature-popout__grid">
-            <div class="feature-popout__copy">
-              <dl class="feature-popout__facts">
-                <div>
-                  <dt>Problem & Status</dt>
-                  <dd>Cloud AI leaks proprietary circuit designs and requires constant internet. Production Windows desktop build.</dd>
-                </div>
-                <div>
-                  <dt>Stack</dt>
-                  <dd>Electron, React, Node.js IPC, Ollama REST API, Google Gemma 3, and Tailwind CSS.</dd>
-                </div>
-                <div>
-                  <dt>Measured Result</dt>
-                  <dd>100% offline inference (~42ms/token), zero cloud leakage, and dedicated electronics formula calculations.</dd>
-                </div>
-              </dl>
-
-              <div class="feature-popout__actions">
-                <a href="projects.html?project=sentia" class="inline-link" data-feature-close>View project card</a>
-                <a href="https://github.com/kylesantos0411/SENTIA" target="_blank" rel="noreferrer" class="inline-link">
-                  Open repository
-                </a>
-              </div>
-            </div>
-
-            <figure class="feature-popout__hero-image">
-              <img src="assets/images/sentia/sentia-chat.png"
-                alt="SENTIA glassmorphic dark mode conversation interface" width="1280" height="800">
-            </figure>
-          </div>
-
-          <div class="feature-popout__media-grid" aria-label="SENTIA desktop application screens">
-            <figure>
-              <img src="assets/images/sentia/sentia-chat.png" alt="SENTIA main conversational assistant interface"
-                width="1280" height="800">
-              <figcaption>AI conversation</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/sentia/sentia-engineering.png" alt="SENTIA engineering calculations and formula solver"
-                width="1280" height="800">
-              <figcaption>Engineering mode</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/sentia/sentia-system-control.png" alt="SENTIA whitelisted OS automation and system controls"
-                width="1280" height="800">
-              <figcaption>System control</figcaption>
-            </figure>
-          </div>
-        </article>
-
-
-
-        <article class="feature-popout__content" data-feature-content="log-pose-tcg" hidden>
-          <div class="feature-popout__header">
-            <p class="section__eyebrow">Mobile Application & Market Intelligence</p>
-            <h2>Log Pose TCG: collection tracker, market pricing & deck builder.</h2>
-            <p>
-              A mobile-first Flutter application for One Piece Trading Card Game collectors and players,
-              featuring real-time Japanese Yuyutei price conversion, binder portfolio valuation, and multi-set card indexing.
-            </p>
-          </div>
-
-          <div class="feature-popout__grid">
-            <div class="feature-popout__copy">
-              <dl class="feature-popout__facts">
-                <div>
-                  <dt>Problem & Status</dt>
-                  <dd>Accurate Japanese card values and collector portfolio tracking are fragmented across untranslated sites. Production Flutter MVP.</dd>
-                </div>
-                <div>
-                  <dt>Stack</dt>
-                  <dd>Flutter 3.4+, Dart, Riverpod, Supabase PostgreSQL, GoRouter, FL Chart, and automated scraping workers.</dd>
-                </div>
-                <div>
-                  <dt>Measured Result</dt>
-                  <dd>Comprehensive catalog spanning OP-01 through current sets, live PHP portfolio valuation, and quick multi-card collection additions.</dd>
-                </div>
-              </dl>
-
-              <div class="feature-popout__actions">
-                <a href="https://github.com/kylesantos0411/log-pose-tcg" target="_blank" rel="noreferrer" class="inline-link">
-                  Browse project directory on GitHub ↗
-                </a>
-                <a href="projects.html?project=log-pose-tcg" class="inline-link" data-feature-close>View project card</a>
-              </div>
-            </div>
-
-            <figure class="feature-popout__phone">
-              <img src="assets/images/log-pose-tcg/log-pose-home.png"
-                alt="Log Pose TCG mobile home dashboard showing collection value, total cards, decks, and quick actions" width="390" height="844">
-            </figure>
-          </div>
-
-          <div class="feature-popout__media-grid" aria-label="Log Pose TCG screens">
-            <figure>
-              <img src="assets/images/log-pose-tcg/log-pose-cards.png" alt="Log Pose TCG Japanese card database with search, rarity filters, and market prices"
-                width="390" height="844">
-              <figcaption>Card database &amp; market pricing</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/log-pose-tcg/log-pose-card-detail.png" alt="Log Pose TCG deck builder and custom deck lists"
-                width="390" height="844">
-              <figcaption>Deck builder &amp; custom decks</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/log-pose-tcg/log-pose-platform.png" alt="Log Pose TCG collection management and portfolio valuation"
-                width="390" height="844">
-              <figcaption>Collection manager &amp; valuation</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="feature-popout__content" data-feature-content="nfc-card" hidden>
-          <div class="feature-popout__header">
-            <p class="section__eyebrow">IoT & Web Platform</p>
-            <h2>TapAndGo: smart NFC business cards & Google review platform.</h2>
-            <p>
-              A contactless physical card and landing page system that turns in-person customer taps
-              into instant 5-star Google reviews and social follows for local cafes and businesses.
-            </p>
-          </div>
-
-          <div class="feature-popout__grid">
-            <div class="feature-popout__copy">
-              <dl class="feature-popout__facts">
-                <div>
-                  <dt>Problem & Status</dt>
-                  <dd>Local brick-and-mortar cafes lose 90% of potential customer Google reviews due to cumbersome manual searching. Live client platform.</dd>
-                </div>
-                <div>
-                  <dt>Stack</dt>
-                  <dd>NTAG215/216 NFC Hardware, JavaScript (ESM), Tailwind CSS, Puppeteer-core, Express, and Supabase config sync.</dd>
-                </div>
-                <div>
-                  <dt>Measured Result</dt>
-                  <dd>Live client deployments (e.g. Kape Session, Sta. Elena Marikina), sub-300ms page load, and automated headless Google review scraper.</dd>
-                </div>
-              </dl>
-
-              <div class="feature-popout__actions">
-                <a href="projects.html?project=tapandgo-nfc-review-landing-platform" class="inline-link" data-feature-close>View project card</a>
-                <a href="https://github.com/kylesantos0411/TapAndGo" target="_blank" rel="noreferrer" class="inline-link">
-                  Open repository
-                </a>
-              </div>
-            </div>
-
-            <figure class="feature-popout__hero-image">
-              <img src="assets/images/nfc-card/nfc-landing.png"
-                alt="TapAndGo live cafe landing page for Kape Session Marikina" width="1280" height="800">
-            </figure>
-          </div>
-
-          <div class="feature-popout__media-grid" aria-label="TapAndGo NFC system screens">
-            <figure>
-              <img src="assets/images/nfc-card/nfc-landing.png" alt="TapAndGo cafe mobile micro-site with instant Google Review button"
-                width="1280" height="800">
-              <figcaption>Tap landing page</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/nfc-card/nfc-card-profile.png" alt="TapAndGo digital NFC card profile and dynamic QR code"
-                width="1280" height="800">
-              <figcaption>Digital NFC card profile</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/images/nfc-card/nfc-admin-portal.png" alt="TapAndGo client administrative CMS and review configuration"
-                width="1280" height="800">
-              <figcaption>Client admin portal</figcaption>
-            </figure>
-          </div>
-        </article>
-      </section>
+  <!-- MOBILE PAPER DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__top">
+      <span class="brand-sticker">KYLE<span class="brand-sticker__dot">.</span></span>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">×</button>
     </div>
 
-    <div class="certificate-modal" id="certificateModal" hidden>
-      <button
-        type="button"
-        class="certificate-modal__scrim"
-        data-certificate-close
-        aria-label="Close certificate preview"
-      ></button>
+    <ul class="mobile-drawer__list">
+      <li><a href="#work"><span class="drawer-index">01</span> Work (7 Projects)</a></li>
+      <li><a href="#about"><span class="drawer-index">02</span> About</a></li>
+      <li><a href="#journey"><span class="drawer-index">03</span> Journey</a></li>
+      <li><a href="#activity"><span class="drawer-index">04</span> Activity</a></li>
+      <li><a href="#stack"><span class="drawer-index">05</span> Stack Wall</a></li>
+      <li><a href="#credentials"><span class="drawer-index">06</span> Recognition</a></li>
+      <li><a href="#research"><span class="drawer-index">07</span> Research</a></li>
+      <li><a href="#contact"><span class="drawer-index">08</span> Contact</a></li>
+    </ul>
 
-      <section
-        class="certificate-modal__dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="certificateModalTitle"
-      >
-        <header class="certificate-modal__header">
+    <button type="button" class="stk-btn stk-btn--oxide" data-open-contact>Send a message</button>
+  </div>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__left">
+            <div class="hero-tag-row">
+              <div class="hero-tag draggable-stk">hi, I'm</div>
+              <svg class="hero-arrow" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6 C 18 4, 28 10, 34 22"/>
+                <path d="M27 19 L 34 23 L 38 15"/>
+              </svg>
+            </div>
+
+            <div class="collage-stage">
+              <span class="scrap-ruled" aria-hidden="true"></span>
+              <span class="scrap-graph" aria-hidden="true"></span>
+
+              <h1 class="collage-name" aria-label="Kyle Santos.">
+                <span class="collage-row">
+                  <span class="cut-letter cut-letter--basalt rot-n2 draggable-stk">K</span>
+                  <span class="cut-letter cut-letter--slab rot-p1 draggable-stk">Y</span>
+                  <span class="cut-letter cut-letter--oxide rot-n1 draggable-stk">L</span>
+                  <span class="cut-letter cut-letter--slab rot-p2 draggable-stk">E</span>
+                </span>
+                <span class="collage-row">
+                  <span class="cut-letter cut-letter--clay rot-p1 draggable-stk">S</span>
+                  <span class="cut-letter cut-letter--basalt rot-n2 draggable-stk">A</span>
+                  <span class="cut-letter cut-letter--slab rot-p2 draggable-stk">N</span>
+                  <span class="cut-letter cut-letter--oxide rot-n1 draggable-stk">T</span>
+                  <span class="cut-letter cut-letter--slab rot-p1 draggable-stk">O</span>
+                  <span class="cut-letter cut-letter--basalt rot-n2 draggable-stk">S</span>
+                  <span class="cut-letter cut-letter--dot rot-p3 draggable-stk">.</span>
+                </span>
+              </h1>
+            </div>
+          </div>
+
           <div>
-            <span class="certificate-modal__eyebrow">Verified credential</span>
-            <h2 id="certificateModalTitle">ServiceNow Micro-Certification - Flows</h2>
+            <div class="status-sticker draggable-stk">
+              <span class="status-dot" aria-hidden="true"></span>
+              Open to engineering &amp; systems roles
+            </div>
+
+            <p class="hero-subline">
+              I build <span class="inline-stk inline-stk--oxide">FULL-STACK</span> systems and
+              engineer <span class="inline-stk">AI &amp; HARDWARE</span> products.
+            </p>
+
+            <div class="hero-preview plate">
+              <span class="tape tape--tl" aria-hidden="true"></span>
+              <span class="tape tape--tr" aria-hidden="true"></span>
+              <div class="starburst-badge draggable-stk">LIVE<br>2026</div>
+              <div class="plate--clickable" data-lightbox data-gallery-slug="appearo" data-gallery-idx="0">
+                <img
+                  class="hero-preview__img"
+                  src="assets/images/appearo/appearo-hero-v2.jpg"
+                  alt="Appearo live homepage with custom business systems and matte-black NTAG216 Smart NFC card"
+                  width="1440"
+                  height="900"
+                >
+              </div>
+              <div class="hero-preview__caption">
+                <span class="hero-preview__brand">
+                  <img class="brand-inline-logo" src="assets/images/logos/appearo-symbol.svg" alt="" width="18" height="18">
+                  <strong>Appearo + AIRE + Pegfuffins</strong>
+                </span>
+                <button type="button" class="ghost-link" data-open-case="appearo">Inspect case study ↗</button>
+              </div>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="#work" class="stk-btn stk-btn--oxide">See the work →</a>
+              <button type="button" class="stk-btn stk-btn--slab" data-open-contact>Send a message</button>
+            </div>
           </div>
-
-          <button
-            type="button"
-            class="certificate-modal__close"
-            data-certificate-close
-            aria-label="Close certificate preview"
-          >
-            <span aria-hidden="true">×</span>
-          </button>
-        </header>
-
-        <div class="certificate-modal__viewer">
-          <img
-            src="assets/images/credentials/servicenow-micro-certification-flows-certificate.png"
-            alt="ServiceNow Micro-Certification - Flows certificate issued to Kyle Nero Santos on June 19, 2026"
-            width="1684"
-            height="1192"
-          >
         </div>
 
-        <footer class="certificate-modal__footer">
-          <span>Issued June 19, 2026</span>
-          <a
-            href="assets/papers/servicenow-micro-certification-flows.pdf"
-            target="_blank"
-            rel="noreferrer"
-            class="btn btn--secondary"
-          >
-            Open full document
-          </a>
-        </footer>
-      </section>
-    </div>
-
-    <header class="hero section" id="top">
-      <div class="hero__trace" id="codeBg" aria-hidden="true"></div>
-
-      <div class="container hero__grid">
-        <div class="hero__content fade-in">
-          <p class="section__eyebrow">Electronics Engineering Portfolio</p>
-          <h1 class="hero__title">Kyle Santos</h1>
-          <p class="hero__headline">Electronics engineering graduate building embedded, computer vision, and software systems.</p>
-          <p class="hero__lede">
-            I develop hardware-software solutions with ESP32, Raspberry Pi, YOLO-based computer
-            vision, cross-platform apps, and enterprise workflow automation.
-          </p>
-
-          <div class="hero__signal">
-            <span class="hero__prompt">signal://</span>
-            <span id="typingText"></span>
-            <span class="typing-cursor" aria-hidden="true"></span>
+        <div class="hero-strip">
+          <div class="hero-strip__hint">
+            <span>Grab &amp; toss any sticker · double-click or press R to tidy</span>
+            <button type="button" class="ghost-link" data-tidy-stickers>Tidy stickers (R)</button>
           </div>
 
-          <div class="hero__actions">
-            <a href="projects.html" class="btn btn--primary">View Projects</a>
-            <a href="assets/papers/kyle-santos-resume-june-2026-v4.pdf" target="_blank" rel="noreferrer"
-              class="btn btn--secondary">Download Resume</a>
-            <a href="https://github.com/kylesantos0411" target="_blank" rel="noreferrer" class="btn btn--secondary">
-              GitHub Profile
-            </a>
+          <div class="toolchain-rail" aria-label="Core toolchain">
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/react.svg" alt="" width="15" height="15">React 19</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/nextjs.svg" alt="" width="15" height="15">Next.js 15</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/typescript.svg" alt="" width="15" height="15">TypeScript</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/express.svg" alt="" width="15" height="15">Express 5</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/supabase.svg" alt="" width="15" height="15">Supabase</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/postgresql.svg" alt="" width="15" height="15">PostgreSQL</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/python.svg" alt="" width="15" height="15">Python</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/yolo.svg" alt="" width="15" height="15">YOLOv11</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/opencv.svg" alt="" width="15" height="15">OpenCV</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/raspberrypi.svg" alt="" width="15" height="15">Raspberry Pi 5</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/flutter.svg" alt="" width="15" height="15">Flutter</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/nfc.svg" alt="" width="15" height="15">NFC NTAG216</span>
+            <span class="tool-pill"><img class="tool-pill__ico" src="assets/images/logos/tech/servicenow.svg" alt="" width="15" height="15">ServiceNow Flows</span>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <dl class="hero__quick" aria-label="Portfolio quick facts">
-            <div>
-              <dt>Focus</dt>
-              <dd>Embedded systems / computer vision / software development</dd>
+    <!-- 2. WORK — SCROLL-PINNED 3D PERSPECTIVE RIBBON CAROUSEL -->
+    <section class="work-section section-rule" id="work">
+      <div class="work-pin-wrap" id="workPinWrap">
+        <div class="work-pin-stage">
+          <div class="container">
+            <div class="section-head">
+              <span class="section-head__eyebrow">Work · 07</span>
+              <div class="section-head__main">
+                <h2 class="section-head__title">
+                  Seven systems I've <span class="cutout-word">BUILT.</span>
+                </h2>
+                <p class="section-head__lede">
+                  Seven projects I built across web platforms, AI assistants, board review apps,
+                  mobile, and hardware. Scroll or click a card to inspect it.
+                </p>
+              </div>
             </div>
-            <div>
-              <dt>Looking for</dt>
-              <dd>Internships and junior engineering roles</dd>
+
+            <div class="ribbon-stage" id="ribbonStage">
+              <div class="ribbon-track" id="ribbonTrack" aria-live="polite"></div>
             </div>
-            <div>
-              <dt>Location</dt>
-              <dd>San Mateo, Rizal, Philippines</dd>
+
+            <div class="ribbon-controls">
+              <div class="ribbon-controls__left">
+                <span class="index-pill tabular" id="ribbonCounter">01 / 07</span>
+                <div class="ribbon-segments" id="ribbonSegments" role="tablist" aria-label="Project slides"></div>
+              </div>
+
+              <div class="ribbon-controls__nav">
+                <button type="button" class="circle-nav-btn" id="ribbonPrev" aria-label="Previous project">←</button>
+                <button type="button" class="circle-nav-btn" id="ribbonNext" aria-label="Next project">→</button>
+                <a href="projects.html" class="stk-btn stk-btn--slab stk-btn--sm">Filter all 7 →</a>
+              </div>
             </div>
-            <div>
-              <dt>Phone</dt>
-              <dd><a href="tel:+639194850794">0919 485 0794</a></dd>
-            </div>
-          </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT — RULED NOTEBOOK + PROFILE + PROTRUDING FILE FOLDERS -->
+    <section class="section section-rule" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__eyebrow">About</span>
+          <div class="section-head__main">
+            <h2 class="section-head__title">
+              Electronics roots, <span class="cutout-word cutout-word--basalt">SHIPPING</span> real systems.
+            </h2>
+            <p class="section-head__lede">
+              Electronics engineering taught me to design around physical limits. Software lets me
+              ship tools that cafes, businesses, and students use daily.
+            </p>
+          </div>
         </div>
 
-        <aside class="hero__visual fade-in" aria-label="Kyle Santos portfolio identity card">
-          <div class="portrait-card" id="portraitCard">
-            <div class="portrait-card__topline">
-              <span>Candidate profile</span>
-              <span>2026</span>
+        <div class="about-top">
+          <div class="notebook-sheet">
+            <div class="binder-holes" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <p>
+              I'm Kyle Santos, a BS Electronics Engineering graduate from Marikina Polytechnic
+              College and founder of Appearo. I like owning the whole build, from optical test rigs
+              and NTAG216 NFC cards to Next.js and Express backends, Supabase Row Level Security,
+              and streaming AI assistants.
+            </p>
+            <p>
+              My work runs in real setups: payment-gated kitchen tickets at Pegfuffins, YOLOv11
+              microplastic detection on a Raspberry Pi 5 for MICROTECT, and offline board review
+              apps for nursing and electronics engineering students.
+            </p>
+            <button type="button" class="notebook-signoff ghost-link" data-open-contact>Let's talk. →</button>
+          </div>
+
+          <aside class="profile-graph-card">
+            <span class="tape tape--top" aria-hidden="true"></span>
+            <div class="profile-graph-card__head">Profile · Spec Sheet</div>
+            <dl class="profile-kv">
+              <div>
+                <dt>Program</dt>
+                <dd>BS Electronics Engineering · MPC (2026)</dd>
+              </div>
+              <div>
+                <dt>Shipped</dt>
+                <dd>7 Systems: SaaS, AI, EdTech, Mobile &amp; CV</dd>
+              </div>
+              <div>
+                <dt>Off the clock</dt>
+                <dd>One Piece TCG, hardware tinkering &amp; UI design</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="folders-wrap">
+          <div>
+            <h3 class="section-head__title">WHAT I <span class="cutout-word cutout-word--clay">DO.</span></h3>
+            <div class="rubber-stamp">EST. 2026 · BSECE · MPC</div>
+            <div class="sticky-aside">
+              Open a folder tab to see what I build across web platforms, AI workflows, and hardware.
+            </div>
+          </div>
+
+          <div class="folder-stack">
+            <div class="folder-unit">
+              <div class="folder-card" data-folder data-open="true">
+                <span class="folder-ear tabular">01 · Build</span>
+                <button type="button" class="folder-card__trigger" data-folder-trigger aria-expanded="true">
+                  <span class="folder-card__title">Production Web &amp; SaaS Platforms</span>
+                  <span class="folder-card__plus">+</span>
+                </button>
+                <div class="folder-card__body" data-folder-body>
+                  <p>Multi-tenant web systems, live operations dashboards, and installable offline PWAs.</p>
+                  <ul class="folder-checklist">
+                    <li>Next.js 15, React 19, TypeScript, Express 5, and Tailwind CSS v4</li>
+                    <li>Supabase PostgreSQL schemas, strict multi-tenant RLS, and Realtime KDS queues</li>
+                    <li>Payment-gated operational workflows, scrypt auth hardening, and zero-secret builds</li>
+                  </ul>
+                </div>
+              </div>
             </div>
 
-            <div class="portrait-card__media portrait-card__media--product">
-              <img src="assets/images/microtect/microtect-3d-render-transparent.png"
-                alt="Transparent-background 3D render of the MICROTECT prototype" width="420" height="420">
-              <span class="portrait-card__scan" aria-hidden="true"></span>
+            <div class="folder-unit">
+              <div class="folder-card" data-folder data-open="false">
+                <span class="folder-ear tabular">02 · Automate</span>
+                <button type="button" class="folder-card__trigger" data-folder-trigger aria-expanded="false">
+                  <span class="folder-card__title">AI Assistants, RAG &amp; Workflows</span>
+                  <span class="folder-card__plus">+</span>
+                </button>
+                <div class="folder-card__body" data-folder-body hidden>
+                  <p>Practical AI assistants grounded in client documents, plus structured enterprise flows.</p>
+                  <ul class="folder-checklist">
+                    <li>AIRE 1-line embeddable chatbot (/chatbot.js) with sub-350ms SSE token streaming</li>
+                    <li>Smart RAG document retrieval, lead capture gates, and CRM/webhook sync</li>
+                    <li>ServiceNow Flow Designer, subflows, and automated 5-market TCG price ingestion</li>
+                  </ul>
+                </div>
+              </div>
             </div>
 
-            <div class="portrait-card__body">
-              <span class="portrait-card__status">Open to opportunities</span>
-              <h2>I build real engineering systems integrating AI and hardware.</h2>
+            <div class="folder-unit">
+              <div class="folder-card" data-folder data-open="false">
+                <span class="folder-ear tabular">03 · Engineer</span>
+                <button type="button" class="folder-card__trigger" data-folder-trigger aria-expanded="false">
+                  <span class="folder-card__title">Hardware, Computer Vision &amp; Mobile</span>
+                  <span class="folder-card__plus">+</span>
+                </button>
+                <div class="folder-card__body" data-folder-body hidden>
+                  <p>Bridging physical devices, sensors, NFC hardware, and cross-platform mobile apps.</p>
+                  <ul class="folder-checklist">
+                    <li>Raspberry Pi 5 + HQ Camera + YOLOv11 computer vision pipelines (MICROTECT)</li>
+                    <li>NTAG215/216 NFC card encoding, tap QA, and dynamic QR physical-to-digital flows</li>
+                    <li>Flutter/Riverpod (Log Pose TCG) and React + Capacitor Android (HerCare)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. JOURNEY — DOTTED OXIDE RAIL -->
+    <section class="section section-rule" id="journey">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__eyebrow">Journey</span>
+          <div class="section-head__main">
+            <h2 class="section-head__title">
+              From lab benches to <span class="cutout-word">LIVE</span> deployments.
+            </h2>
+          </div>
+        </div>
+
+        <div class="journey-rail">
+          <article class="journey-card">
+            <span class="tape tape--tl" aria-hidden="true"></span>
+            <div>
+              <span class="journey-year tabular">2025.</span>
+              <span class="journey-place">BS Electronics Eng.<br>Marikina City.</span>
+            </div>
+            <div>
+              <h3>Marikina Polytechnic College (BS Electronics Engineering)</h3>
               <p>
-                Featured proof: MICROTECT, an automated optical detector for microplastics in
-                rock salt developed at Marikina Polytechnic College.
+                Studied circuit design, embedded microcontrollers, optical instrumentation, and
+                communications as an active IECEP Student Member. That lab work led straight into
+                building the MICROTECT hardware rig.
               </p>
             </div>
+            <div class="plate plate--clickable journey-plate" data-lightbox data-lightbox-group="journey">
+              <span class="tape tape--top" aria-hidden="true"></span>
+              <img src="assets/images/microtect/microtect-3d-perspective.jpg" alt="MICROTECT 3D optical hardware enclosure engineered during BS Electronics Engineering" loading="lazy">
+            </div>
+          </article>
 
-            <ul class="hero__stats" id="heroStats" aria-label="Portfolio stats"></ul>
-          </div>
-        </aside>
+          <article class="journey-card">
+            <span class="tape tape--tl" aria-hidden="true"></span>
+            <div>
+              <span class="journey-year tabular">2026.</span>
+              <span class="journey-place">1st Place · May 14.<br>MPC Innovation Fair.</span>
+            </div>
+            <div>
+              <h3>1st Place, Engineering Capstone Project Exhibit</h3>
+              <p>
+                Won 1st Place at Marikina Polytechnic College's Innovation Fair 2026 with MICROTECT,
+                an automated Raspberry Pi 5 and YOLOv11 optical detector for microplastics in rock
+                salt. The unit reached 69.71% mean detection consistency, 0.826 precision, and
+                0.814 mAP@50.
+              </p>
+            </div>
+            <div class="plate plate--clickable journey-plate" data-lightbox data-lightbox-group="journey">
+              <span class="tape tape--top" aria-hidden="true"></span>
+              <img src="assets/images/credentials/microtect-1st-place-certificate.jpg" alt="Marikina Polytechnic College Certificate of Recognition awarded to MICROTECT for winning 1st Place on May 14, 2026" loading="lazy">
+            </div>
+          </article>
+
+          <article class="journey-card">
+            <span class="tape tape--tl" aria-hidden="true"></span>
+            <div>
+              <span class="journey-year tabular">2026.</span>
+              <span class="journey-place">Product Engineer.<br>EdTech &amp; Mobile.</span>
+            </div>
+            <div>
+              <h3>Board-Prep PWAs and Mobile Apps</h3>
+              <p>
+                Built TopNotchRN (1,438 clinical items, 156 PRC TOS mastery gates, and an Appearo
+                AI Tutor) and ECEBoardPal (149 procedural formula sets and KaTeX drills), plus
+                HerCare for Android and Log Pose TCG, an 82-set Flutter price tracker.
+              </p>
+            </div>
+            <div class="plate plate--clickable journey-plate" data-lightbox data-lightbox-group="journey">
+              <span class="tape tape--top" aria-hidden="true"></span>
+              <img src="assets/images/topnotchrn/topnotchrn-ai-tutor.jpg" alt="TopNotchRN Today's Focus and Appearo AI Tutor workspace" loading="lazy">
+            </div>
+          </article>
+
+          <article class="journey-card">
+            <span class="tape tape--tl" aria-hidden="true"></span>
+            <div>
+              <span class="journey-year tabular">2026.</span>
+              <span class="journey-place">Founder · Startup.<br>San Mateo, Rizal.</span>
+            </div>
+            <div>
+              <div class="project-title-row">
+                <span class="project-logo-chip project-logo-chip--sm">
+                  <img src="assets/images/logos/appearo-symbol.svg" alt="Appearo logo" loading="lazy">
+                </span>
+                <h3>Starting Appearo</h3>
+              </div>
+              <p>
+                Started Appearo (appearoph.online) to build custom business systems for local
+                operators. The stack covers Appearo OS, matte-black NTAG216 Smart NFC cards, the
+                AIRE sub-350ms embeddable chatbot, and client setups like Pegfuffins' payment-gated
+                cafe ordering and KDS app.
+              </p>
+            </div>
+            <div class="plate plate--clickable journey-plate" data-lightbox data-lightbox-group="journey">
+              <span class="tape tape--top" aria-hidden="true"></span>
+              <img src="assets/images/appearo/appearo-hero-v2.jpg" alt="Appearo startup homepage with custom business systems and NTAG216 Smart NFC hardware" loading="lazy">
+            </div>
+          </article>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section class="section credentials" id="credentials">
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">Credentials</p>
-            <h2 class="section__title">Verified ServiceNow learning and certification.</h2>
-            <p class="section__copy">
-              Recruiter-ready proof of workflow automation training, completed learning badges,
-              and continued preparation for the ServiceNow Certified System Administrator credential.
+    <!-- 5. ACTIVITY — REAL GITHUB CALENDAR ("MY YEAR IN STONES") + 4 DIE-CUT STAT SHAPES -->
+    <section class="section section-rule" id="activity">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__eyebrow">Activity</span>
+          <div class="section-head__main">
+            <h2 class="section-head__title">
+              A year of <span class="cutout-word cutout-word--basalt">SHIPPING</span>,
+              <span class="cutout-word">ONE STONE</span> at a time.
+            </h2>
+            <p class="section-head__lede">
+              GitHub contribution history for github.com/kylesantos0411 across public and private
+              repositories. Hover or tap any stone to check that day's commit count.
             </p>
           </div>
+        </div>
 
-          <div class="credentials__grid">
-            <article class="panel credential-card credential-card--primary fade-in">
-              <div class="credential-card__badge">
+        <div class="activity-sheet">
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <span class="tape tape--tr" aria-hidden="true"></span>
+          <div class="activity-sheet__head">
+            <h3 class="activity-sheet__title">My Year in Stones</h3>
+          </div>
+
+          <div class="gh-cal-wrap" id="ghCalWrap">
+            <div class="gh-tooltip" id="ghTooltip" role="tooltip"></div>
+            <div class="gh-cal-months" id="ghCalMonths" aria-hidden="true"></div>
+            <div class="gh-cal-body">
+              <div class="gh-cal-weekdays" aria-hidden="true">
+                <span></span>
+                <span>Mon</span>
+                <span></span>
+                <span>Wed</span>
+                <span></span>
+                <span>Fri</span>
+                <span></span>
+              </div>
+              <div class="gh-cal-grid" id="ghCalGrid" aria-label="GitHub contribution calendar for kylesantos0411"></div>
+            </div>
+          </div>
+
+          <div class="gh-cal-foot">
+            <a href="https://github.com/kylesantos0411" target="_blank" rel="noreferrer" class="ghost-link">github.com/kylesantos0411</a>
+            <div class="gh-legend" aria-hidden="true">
+              <span>less</span>
+              <i class="gh-leg-1"></i>
+              <i class="gh-leg-2"></i>
+              <i class="gh-leg-3"></i>
+              <i class="gh-leg-4"></i>
+              <span>more</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-shapes">
+          <div class="stat-shape stat-shape--ribbon draggable-stk">
+            <strong class="tabular" id="statTotal">823</strong>
+            <span>Total Contributions</span>
+          </div>
+          <div class="stat-shape stat-shape--star draggable-stk">
+            <strong class="tabular" id="statActive">66</strong>
+            <span>Active Days</span>
+          </div>
+          <div class="stat-shape stat-shape--ticket draggable-stk">
+            <strong class="tabular" id="statStreak">14</strong>
+            <span>Longest Streak</span>
+          </div>
+          <div class="stat-shape stat-shape--chevron draggable-stk">
+            <strong class="tabular" id="statBest">45</strong>
+            <span>Best Day</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. STACK — HONED BASALT ROCK PINBOARD (RANDOM ROCK SHAPES + YARN STRINGS) -->
+    <section class="section section-rule" id="stack">
+      <div class="container">
+        <div class="basalt-board" id="basaltBoard">
+          <svg class="stack-strings" id="stackStrings" aria-hidden="true"></svg>
+
+          <div class="basalt-board__head">
+            <h2 class="basalt-board__title">MY STACK.</h2>
+            <div class="basalt-board__bar">
+              <span id="stackStatus">Hover or click a stone or note · drag &amp; press R to tidy</span>
+              <button type="button" class="stk-btn stk-btn--basalt stk-btn--sm" data-tidy-stickers>Tidy</button>
+            </div>
+          </div>
+
+          <div class="basalt-board__grid">
+            <div>
+              <span class="board-label">Languages &amp; Tools · 24</span>
+              <div class="sticker-tile-grid">
+                <span class="stack-tile draggable-stk" data-tool="react" data-label="React 19" data-links="nextjs,ts,tailwind,capacitor,note-ai,note-pwa"><img class="stack-tile__logo" src="assets/images/logos/tech/react.svg" alt="" width="28" height="28"><span class="stack-tile__name">React 19</span></span>
+                <span class="stack-tile draggable-stk" data-tool="nextjs" data-label="Next.js 15" data-links="react,ts,supabase,tailwind,vercel,note-rls,note-pay"><img class="stack-tile__logo" src="assets/images/logos/tech/nextjs.svg" alt="" width="28" height="28"><span class="stack-tile__name">Next.js 15</span></span>
+                <span class="stack-tile draggable-stk" data-tool="ts" data-label="TypeScript" data-links="react,nextjs,express,node,supabase,note-rls,note-pay"><img class="stack-tile__logo" src="assets/images/logos/tech/typescript.svg" alt="" width="28" height="28"><span class="stack-tile__name">TypeScript</span></span>
+                <span class="stack-tile draggable-stk" data-tool="js" data-label="JavaScript ESM" data-links="node,express,pwa,aire,note-drills,note-pwa"><img class="stack-tile__logo" src="assets/images/logos/tech/javascript.svg" alt="" width="28" height="28"><span class="stack-tile__name">JavaScript</span></span>
+                <span class="stack-tile draggable-stk" data-tool="express" data-label="Express 5" data-links="node,ts,supabase,postgres,aire,note-rls,note-ai"><img class="stack-tile__logo" src="assets/images/logos/tech/express.svg" alt="" width="28" height="28"><span class="stack-tile__name">Express 5</span></span>
+                <span class="stack-tile draggable-stk" data-tool="node" data-label="Node.js" data-links="express,ts,js,aire,note-market,note-docs"><img class="stack-tile__logo" src="assets/images/logos/tech/nodejs.svg" alt="" width="28" height="28"><span class="stack-tile__name">Node.js</span></span>
+                <span class="stack-tile draggable-stk" data-tool="supabase" data-label="Supabase" data-links="postgres,nextjs,express,flutter,capacitor,note-rls,note-pay,note-pwa"><img class="stack-tile__logo" src="assets/images/logos/tech/supabase.svg" alt="" width="28" height="28"><span class="stack-tile__name">Supabase</span></span>
+                <span class="stack-tile draggable-stk" data-tool="postgres" data-label="PostgreSQL" data-links="supabase,express,note-rls,note-pay,note-market"><img class="stack-tile__logo" src="assets/images/logos/tech/postgresql.svg" alt="" width="28" height="28"><span class="stack-tile__name">PostgreSQL</span></span>
+                <span class="stack-tile draggable-stk" data-tool="tailwind" data-label="Tailwind v4" data-links="react,nextjs,note-pay,note-pwa"><img class="stack-tile__logo" src="assets/images/logos/tech/tailwind.svg" alt="" width="28" height="28"><span class="stack-tile__name">Tailwind v4</span></span>
+                <span class="stack-tile draggable-stk" data-tool="python" data-label="Python" data-links="yolo,opencv,pi5,note-vision,note-drills,note-docs"><img class="stack-tile__logo" src="assets/images/logos/tech/python.svg" alt="" width="28" height="28"><span class="stack-tile__name">Python</span></span>
+                <span class="stack-tile draggable-stk" data-tool="yolo" data-label="YOLOv11" data-links="python,opencv,pi5,note-vision,note-docs"><img class="stack-tile__logo" src="assets/images/logos/tech/yolo.svg" alt="" width="28" height="28"><span class="stack-tile__name">YOLOv11</span></span>
+                <span class="stack-tile draggable-stk" data-tool="opencv" data-label="OpenCV" data-links="python,yolo,pi5,note-vision"><img class="stack-tile__logo" src="assets/images/logos/tech/opencv.svg" alt="" width="28" height="28"><span class="stack-tile__name">OpenCV</span></span>
+                <span class="stack-tile draggable-stk" data-tool="aire" data-label="Appearo AIRE" data-links="rag,express,js,supabase,note-ai,note-rls"><img class="stack-tile__logo" src="assets/images/logos/appearo-symbol.svg" alt="" width="28" height="28"><span class="stack-tile__name">Appearo AIRE</span></span>
+                <span class="stack-tile draggable-stk" data-tool="rag" data-label="Smart RAG" data-links="aire,express,postgres,note-ai"><img class="stack-tile__logo" src="assets/images/logos/tech/rag.svg" alt="" width="28" height="28"><span class="stack-tile__name">Smart RAG</span></span>
+                <span class="stack-tile draggable-stk" data-tool="pi5" data-label="Raspberry Pi 5" data-links="python,yolo,opencv,esp32,note-vision"><img class="stack-tile__logo" src="assets/images/logos/tech/raspberrypi.svg" alt="" width="28" height="28"><span class="stack-tile__name">Raspberry Pi 5</span></span>
+                <span class="stack-tile draggable-stk" data-tool="esp32" data-label="ESP32" data-links="arduino,pi5,nfc,note-vision,note-nfc"><img class="stack-tile__logo" src="assets/images/logos/tech/esp32.svg" alt="" width="28" height="28"><span class="stack-tile__name">ESP32</span></span>
+                <span class="stack-tile draggable-stk" data-tool="arduino" data-label="Arduino" data-links="esp32,pi5,note-vision"><img class="stack-tile__logo" src="assets/images/logos/tech/arduino.svg" alt="" width="28" height="28"><span class="stack-tile__name">Arduino</span></span>
+                <span class="stack-tile draggable-stk" data-tool="nfc" data-label="NFC NTAG216" data-links="nextjs,supabase,esp32,note-nfc,note-pay"><img class="stack-tile__logo" src="assets/images/logos/tech/nfc.svg" alt="" width="28" height="28"><span class="stack-tile__name">NFC NTAG216</span></span>
+                <span class="stack-tile draggable-stk" data-tool="flutter" data-label="Flutter" data-links="dart,supabase,note-market"><img class="stack-tile__logo" src="assets/images/logos/tech/flutter.svg" alt="" width="28" height="28"><span class="stack-tile__name">Flutter</span></span>
+                <span class="stack-tile draggable-stk" data-tool="dart" data-label="Dart / Riverpod" data-links="flutter,supabase,note-market"><img class="stack-tile__logo" src="assets/images/logos/tech/dart.svg" alt="" width="28" height="28"><span class="stack-tile__name">Dart / Riverpod</span></span>
+                <span class="stack-tile draggable-stk" data-tool="capacitor" data-label="Capacitor" data-links="react,ts,supabase,note-pwa"><img class="stack-tile__logo" src="assets/images/logos/tech/capacitor.svg" alt="" width="28" height="28"><span class="stack-tile__name">Capacitor</span></span>
+                <span class="stack-tile draggable-stk" data-tool="servicenow" data-label="ServiceNow" data-links="js,note-docs"><img class="stack-tile__logo" src="assets/images/logos/tech/servicenow.svg" alt="" width="28" height="28"><span class="stack-tile__name">ServiceNow</span></span>
+                <span class="stack-tile draggable-stk" data-tool="pwa" data-label="Offline PWA" data-links="js,supabase,vercel,note-pwa,note-drills"><img class="stack-tile__logo" src="assets/images/logos/tech/pwa.svg" alt="" width="28" height="28"><span class="stack-tile__name">Offline PWA</span></span>
+                <span class="stack-tile draggable-stk" data-tool="vercel" data-label="Vercel / Git" data-links="nextjs,pwa,react,note-docs"><img class="stack-tile__logo" src="assets/images/logos/tech/vercel.svg" alt="" width="28" height="28"><span class="stack-tile__name">Vercel / Git</span></span>
+              </div>
+            </div>
+
+            <div>
+              <span class="board-label">Skills &amp; Craft · 09</span>
+              <div class="notes-grid-9">
+                <div class="craft-note craft-note--1 draggable-stk" data-note="note-rls" data-label="Multi-Tenant RLS" data-links="supabase,postgres,nextjs,express,ts,aire,note-pay,note-ai">
+                  <strong>Multi-Tenant RLS</strong>
+                  <span>Strict org data isolation &amp; fail-closed Postgres auth.</span>
+                </div>
+                <div class="craft-note craft-note--2 draggable-stk" data-note="note-pay" data-label="Payment Gating" data-links="nextjs,ts,supabase,postgres,tailwind,nfc,note-rls,note-nfc">
+                  <strong>Payment Gating</strong>
+                  <span>Zero unpaid kitchen tickets via Maya &amp; counter checks.</span>
+                </div>
+                <div class="craft-note craft-note--3 draggable-stk" data-note="note-ai" data-label="Streaming AI" data-links="aire,rag,express,node,react,js,supabase,note-rls,note-pwa">
+                  <strong>Streaming AI</strong>
+                  <span>1-line /chatbot.js embeds &amp; document grounding.</span>
+                </div>
+                <div class="craft-note craft-note--4 draggable-stk" data-note="note-vision" data-label="Edge Vision" data-links="python,yolo,opencv,pi5,esp32,arduino,note-docs">
+                  <strong>Edge Vision</strong>
+                  <span>Pi 5 optical capture &amp; YOLOv11 particle sizing.</span>
+                </div>
+                <div class="craft-note craft-note--5 draggable-stk" data-note="note-nfc" data-label="NFC Encoding" data-links="nfc,esp32,nextjs,supabase,note-pay,note-rls">
+                  <strong>NFC Encoding</strong>
+                  <span>NTAG215/216 tap QA across iOS &amp; Android.</span>
+                </div>
+                <div class="craft-note craft-note--6 draggable-stk" data-note="note-pwa" data-label="Offline PWAs" data-links="pwa,react,js,supabase,tailwind,capacitor,vercel,note-drills,note-ai">
+                  <strong>Offline PWAs</strong>
+                  <span>Service Worker study desks synced to Supabase.</span>
+                </div>
+                <div class="craft-note craft-note--7 draggable-stk" data-note="note-drills" data-label="Procedural Drills" data-links="js,python,pwa,aire,note-pwa,note-ai,note-docs">
+                  <strong>Procedural Drills</strong>
+                  <span>Randomized formula engines with KaTeX math.</span>
+                </div>
+                <div class="craft-note craft-note--8 draggable-stk" data-note="note-market" data-label="Market Sync" data-links="flutter,dart,supabase,postgres,node,note-docs">
+                  <strong>Market Sync</strong>
+                  <span>5-market PHP price pipelines &amp; trend charts.</span>
+                </div>
+                <div class="craft-note craft-note--9 draggable-stk" data-note="note-docs" data-label="Documentation" data-links="servicenow,vercel,python,yolo,node,note-vision,note-drills">
+                  <strong>Documentation</strong>
+                  <span>ADRs, runbooks, papers &amp; automated QA tests.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RECOGNITION & SERVICENOW CREDENTIALS -->
+    <section class="section section-rule" id="credentials">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__eyebrow">Credentials</span>
+          <div class="section-head__main">
+            <h2 class="section-head__title">
+              Certifications, badges &amp; <span class="cutout-word cutout-word--basalt">PROOF.</span>
+            </h2>
+            <p class="section-head__lede">
+              Verified ServiceNow workflow automation credentials, 9 completed administration &amp;
+              flow badges, and 1st Place Engineering Capstone documentation.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1st Place Capstone Certificate Feature -->
+        <article class="award-feature">
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <span class="tape tape--tr" aria-hidden="true"></span>
+          <div class="plate plate--clickable award-feature__plate" data-lightbox>
+            <div class="starburst-badge">1ST<br>PLACE</div>
+            <img
+              src="assets/images/credentials/microtect-1st-place-certificate.jpg"
+              alt="Marikina Polytechnic College Certificate of Recognition awarded to MICROTECT for winning 1st Place in Engineering Capstone Project Exhibit, May 14, 2026"
+              loading="lazy"
+            >
+          </div>
+          <div class="award-feature__content">
+            <div class="sn-card__meta tabular">1st Place · May 14, 2026 · Innovation Fair 2026</div>
+            <h3>Certificate of Recognition: 1st Place Engineering Capstone</h3>
+            <p>
+              Awarded by Marikina Polytechnic College to MICROTECT for winning 1st Place in the
+              Engineering Capstone Project Exhibit for "Development of an Automated Optical
+              Detector for Microplastics in Rock Salt for Retail and Domestic Use."
+            </p>
+            <dl class="award-specs">
+              <div>
+                <dt>Team</dt>
+                <dd>Kyle Nero Santos, Jeffrey Intela Euri Melendez, Gabriel Antonio, Jasmine Obja-an, Arnel Joshua Obero</dd>
+              </div>
+              <div>
+                <dt>Benchmarks</dt>
+                <dd class="tabular">69.71% mean consistency · Precision 0.826 · Recall 0.733 · mAP@50 0.814</dd>
+              </div>
+            </dl>
+            <div class="sn-card__actions">
+              <button type="button" class="stk-btn stk-btn--oxide stk-btn--sm" data-lightbox>
+                <img class="sr-only" src="assets/images/credentials/microtect-1st-place-certificate.jpg" alt="MICROTECT 1st Place Certificate of Recognition, May 14, 2026">
+                Inspect Certificate
+                <svg class="ico-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </button>
+              <a href="assets/papers/microtect-research-paper-may-2026.pdf" target="_blank" rel="noreferrer" class="stk-btn stk-btn--slab stk-btn--sm">
+                Read Capstone Paper
+                <svg class="ico-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Balanced ServiceNow Micro-Certification + Individual 9-Badge Suite -->
+        <div class="sn-grid">
+          <article class="sn-card">
+            <span class="tape tape--tl" aria-hidden="true"></span>
+            <div class="sn-card__top">
+              <div class="sn-badge-box plate--clickable" data-lightbox>
                 <img
                   src="assets/images/credentials/servicenow-micro-cert-flows-badge.png"
                   alt="ServiceNow Micro-Certification Flows badge"
-                  width="152"
-                  height="203"
                   loading="lazy"
                 >
               </div>
-
-              <div class="credential-card__content">
-                <span class="credential-card__status">Completed · June 19, 2026</span>
-                <h3>ServiceNow Micro-Certification - Flows</h3>
+              <div>
+                <div class="sn-card__meta tabular">Completed · June 19, 2026</div>
+                <h3>ServiceNow Micro-Certification: Flows</h3>
                 <p>
-                  Completed ServiceNow certification requirements covering flow fundamentals,
-                  flow creation, subflows, and workflow automation concepts.
-                </p>
-                <ul>
-                  <li>Flow Fundamentals</li>
-                  <li>Introduction to Flows</li>
-                  <li>Create a Flow</li>
-                  <li>Create a Subflow</li>
-                </ul>
-                <button
-                  type="button"
-                  class="btn btn--primary"
-                  data-certificate-open
-                >
-                  View Certificate
-                </button>
-              </div>
-            </article>
-
-            <article class="panel credential-card credential-card--evidence fade-in">
-              <div class="credential-card__content">
-                <span class="credential-card__status">Learning record</span>
-                <h3>ServiceNow badges and administration foundations</h3>
-                <p>
-                  Completed learning badges include ServiceNow Administration Fundamentals,
-                  system administrator microlearning, and the Flows micro-certification pathway.
-                </p>
-                <p class="credential-card__note">
-                  Next step: continued preparation for the official Certified System Administrator (CSA) credential.
+                  Covers flow fundamentals, flow creation, subflows, and workflow automation inside
+                  ServiceNow Flow Designer.
                 </p>
               </div>
+            </div>
 
-              <a
-                href="assets/images/credentials/servicenow-learning-badges.png"
-                target="_blank"
-                rel="noreferrer"
-                class="credential-card__evidence-link"
-                aria-label="Open full ServiceNow learning badge record"
+            <ul class="sn-modules">
+              <li>Flow Fundamentals</li>
+              <li>Introduction to Flows</li>
+              <li>Create a Flow</li>
+              <li>Create a Subflow</li>
+            </ul>
+
+            <div class="plate plate--clickable sn-cert-plate" data-lightbox>
+              <img
+                src="assets/images/credentials/servicenow-micro-certification-flows-certificate.png"
+                alt="Official ServiceNow Micro-Certification Flows certificate awarded to Kyle Nero Santos on June 19, 2026"
+                loading="lazy"
               >
-                <img
-                  src="assets/images/credentials/servicenow-learning-badges.png"
-                  alt="ServiceNow learning badge record showing completed Flow and administration courses"
-                  width="1104"
-                  height="452"
-                  loading="lazy"
-                >
-                <span>Open full badge record</span>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section profile" id="about">
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">About</p>
-            <h2 class="section__title">Real systems, not just demos.</h2>
-            <p class="section__copy">
-              My strongest work sits at the intersection of electronics, embedded systems,
-              computer vision, and physical prototypes that can be tested in the real world.
-            </p>
-          </div>
-
-          <div class="profile__grid">
-            <article class="profile__story panel fade-in">
-              <p>
-                I am an Electronics Engineering graduate from Marikina Polytechnic College,
-                specializing in embedded systems, computer vision, and software development. I build
-                hardware-software solutions using ESP32 and YOLO-based object detection alongside
-                cross-platform applications and enterprise workflow automation.
-              </p>
-              <p>
-                My capstone work, MICROTECT, reflects the kind of engineering I want to keep doing:
-                useful hardware-software systems for automation, environmental monitoring, applied
-                AI, and product-focused apps like HerCare and KKB Snap.
-              </p>
-
-              <div class="profile__tags" aria-label="Skill tags">
-                <span class="skill-tag">Embedded Systems</span>
-                <span class="skill-tag">AI + Hardware</span>
-                <span class="skill-tag">AI-Assisted Development</span>
-                <span class="skill-tag">Computer Vision</span>
-                <span class="skill-tag">YOLOv11</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">APIs</span>
-                <span class="skill-tag">ServiceNow</span>
-                <span class="skill-tag">Excel</span>
-                <span class="skill-tag">Microsoft Office</span>
-                <span class="skill-tag">VS Code</span>
-                <span class="skill-tag">C/C++</span>
-                <span class="skill-tag">Raspberry Pi</span>
-                <span class="skill-tag">ESP32</span>
-                <span class="skill-tag">Arduino</span>
-              </div>
-            </article>
-
-            <div class="profile__board fade-in">
-              <article class="panel profile__panel">
-                <span class="profile__panel-label">Portfolio message</span>
-                <ul class="profile__list">
-                  <li>I build real engineering systems integrating AI and hardware.</li>
-                  <li>My work focuses on embedded systems, computer vision, and real-world applications.</li>
-                  <li>Projects are presented with problem, solution, architecture, hardware, logic, results, and fixes.
-                  </li>
-                </ul>
-              </article>
-
-              <article class="panel profile__panel">
-                <span class="profile__panel-label">Current direction</span>
-                <ul class="profile__list">
-                  <li>Embedded systems, computer vision, software development, and workflow automation opportunities.</li>
-                  <li>Engineering work that values prototyping, testing, debugging, and clear documentation.</li>
-                  <li>Teams building useful systems around devices, data, automation, or environmental monitoring.</li>
-                </ul>
-              </article>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section class="section hercare-showcase" id="hercare" hidden>
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">Software interface</p>
-            <h2 class="section__title">HerCare: care routines in a simple mobile flow.</h2>
-            <p class="section__copy">
-              A personal companion app interface designed around gentle daily support: routines,
-              focus sessions, wellness notes, and partner-aware check-ins.
-            </p>
-          </div>
-
-          <div class="hercare-layout fade-in">
-            <article class="hercare-brief">
-              <span class="research__label">Product goal</span>
-              <h3>Make small care actions easier to remember and follow.</h3>
-              <p>
-                HerCare shows a different side of my work: not hardware, but practical software
-                with human-centered UX, mobile layout decisions, and Android delivery built around
-                shift planning, wellness support, partner care, and study focus.
-              </p>
-
-              <dl class="hercare-points">
-                <div>
-                  <dt>Stack</dt>
-                  <dd>React, TypeScript, Vite, Capacitor Android, Supabase</dd>
-                </div>
-                <div>
-                  <dt>Interface focus</dt>
-                  <dd>Shift planning, wellness signals, partner check-ins, and quick focus support</dd>
-                </div>
-                <div>
-                  <dt>Proof of work</dt>
-                  <dd>Frontend structure, reusable components, app packaging, partner sharing, and product thinking</dd>
-                </div>
-              </dl>
-
-              <a href="https://github.com/kylesantos0411/HerCare" target="_blank" rel="noreferrer" class="inline-link">
-                Open HerCare repository
-              </a>
-            </article>
-
-            <div class="hercare-screens" aria-label="Actual HerCare app interface screenshots">
-              <figure class="hercare-screen hercare-screen--featured">
-                <img src="assets/images/hercare/hercare-home-private-blur.png"
-                  alt="Actual HerCare home screen with night duty card, partner check-in, and bottom navigation"
-                  width="414" height="896" loading="lazy">
-                <figcaption>
-                  <strong>Home and partner check-in</strong>
-                  <span>Shift status, quick actions, location sharing, and the main mobile navigation.</span>
-                </figcaption>
-              </figure>
-
-              <figure class="hercare-screen">
-                <img src="assets/images/hercare/hercare-wellness-private-blur.png"
-                  alt="Actual HerCare wellness screen showing hydration and sleep cards" width="414" height="896"
-                  loading="lazy">
-                <figcaption>
-                  <strong>Wellness tracking</strong>
-                  <span>Hydration, sleep, mood, and care actions arranged for fast checking.</span>
-                </figcaption>
-              </figure>
-
-              <figure class="hercare-screen">
-                <img src="assets/images/hercare/hercare-meals-private-blur.png"
-                  alt="Actual HerCare meals screen showing meal reminders and logs" width="414" height="896"
-                  loading="lazy">
-                <figcaption>
-                  <strong>Meals</strong>
-                  <span>Simple meal logs and reminders for busy shift days.</span>
-                </figcaption>
-              </figure>
-
-              <figure class="hercare-screen">
-                <img src="assets/images/hercare/hercare-for-you-private-blur.png"
-                  alt="Actual HerCare For You screen with a personal comfort message" width="414" height="896"
-                  loading="lazy">
-                <figcaption>
-                  <strong>For You</strong>
-                  <span>Personal support cards inside the same app flow.</span>
-                </figcaption>
-              </figure>
-
-              <figure class="hercare-screen">
-                <img src="assets/images/hercare/hercare-open-when-private-blur.png"
-                  alt="Actual HerCare Open When screen with a longer support message" width="414" height="896"
-                  loading="lazy">
-                <figcaption>
-                  <strong>Open When</strong>
-                  <span>A focused support screen for longer care messages.</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section research" id="research" hidden>
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">Featured capstone</p>
-            <h2 class="section__title">MICROTECT: AI-assisted microplastic detection.</h2>
-            <p class="section__copy">
-              Final paper, 3D prototype views, detection UI, and measurable model results from
-              the capstone project completed at Marikina Polytechnic College.
-            </p>
-          </div>
-
-          <div class="research__grid">
-            <article class="panel research__paper fade-in">
-              <span class="research__label">Capstone project</span>
-              <h3>Development of an Automated Optical Detector for Microplastics in Rock Salt</h3>
-              <p>
-                MICROTECT is an automated optical detector for retail and domestic rock salt
-                screening. The system combines optical imaging, a Raspberry Pi-based processing
-                unit, a YOLOv11 AI model, result visualization, and report generation.
-              </p>
-
-              <dl class="research__facts">
-                <div>
-                  <dt>Real-world problem</dt>
-                  <dd>Manual microscopy can be slow, inconsistent, and difficult to repeat.</dd>
-                </div>
-                <div>
-                  <dt>System approach</dt>
-                  <dd>AI-assisted inspection using image capture, YOLOv11 detection, UI feedback, and reports.</dd>
-                </div>
-                <div>
-                  <dt>Measured outcome</dt>
-                  <dd>69.71% mean detection consistency, with precision 0.826 and mAP@50 of 0.814.</dd>
-                </div>
-              </dl>
-
-              <div class="research__actions">
-                <a href="projects.html?project=microtect" class="inline-link">View project card</a>
-                <a href="assets/papers/microtect-research-paper-may-2026.pdf" target="_blank" rel="noreferrer" class="inline-link">
-                  Open final paper
-                </a>
-                <a href="https://github.com/kylesantos0411/MICROTECT" target="_blank" rel="noreferrer"
-                  class="inline-link">
-                  Open repository
-                </a>
-              </div>
-            </article>
-
-            <div class="research__evidence">
-              <article class="research__model fade-in" aria-label="3D design concept frame">
-                <div class="research__image-frame research__image-frame--transparent">
-                  <img src="assets/images/microtect/microtect-3d-render-transparent.png"
-                    alt="Transparent-background 3D render of the MICROTECT prototype enclosure" width="1406"
-                    height="1643">
-                </div>
-                <div>
-                  <span class="research__label">3D design</span>
-                  <h3>Prototype enclosure and instrument layout</h3>
-                  <p>Background-removed render prepared for the portfolio hero and featured case study.</p>
-                </div>
-              </article>
-
-              <div class="research__artifact-grid">
-                <article class="research__artifact fade-in">
-                  <span class="research__artifact-kicker">Prototype</span>
-                  <h3>Front, back, wiring, and test setup</h3>
-                  <p>3D views and cutaway visuals show the enclosure, display tray, camera area, and internal layout.
-                  </p>
-                </article>
-
-                <article class="research__artifact fade-in">
-                  <span class="research__artifact-kicker">Results</span>
-                  <h3>UI screenshots, graphs, and demo video</h3>
-                  <p>Detection UI evidence shows particle counts, MP/g, confidence, concentration level, and analysis
-                    views.</p>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="microtect-gallery fade-in" aria-label="MICROTECT visual evidence">
-            <figure class="microtect-gallery__item microtect-gallery__item--wide">
-              <img src="assets/images/microtect/microtect-detection-ui.png"
-                alt="MICROTECT detection user interface showing suspected microplastic labels and concentration metrics"
-                width="1366" height="822">
-              <figcaption>Detection UI with particle count, MP/g, confidence, and analysis output.</figcaption>
-            </figure>
-
-            <figure class="microtect-gallery__item">
-              <img src="assets/images/microtect/microtect-3d-perspective.jpg"
-                alt="MICROTECT 3D prototype perspective view" width="817" height="501">
-              <figcaption>3D perspective view of the prototype enclosure.</figcaption>
-            </figure>
-
-            <figure class="microtect-gallery__item">
-              <img src="assets/images/microtect/microtect-3d-front.jpg" alt="MICROTECT 3D front view with display tray"
-                width="793" height="527">
-              <figcaption>Front view showing the display tray and housing geometry.</figcaption>
-            </figure>
-
-            <figure class="microtect-gallery__item">
-              <img src="assets/images/microtect/microtect-3d-cutaway.jpg"
-                alt="MICROTECT 3D cutaway view showing internal layout" width="873" height="491">
-              <figcaption>Cutaway view showing internal component placement.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="section experience" id="experience">
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">Experience</p>
-            <h2 class="section__title">Professional and project experience.</h2>
-            <p class="section__copy">
-              CCTV surveillance operations, capstone leadership, automation, app development, and technical documentation.
-            </p>
-          </div>
-
-          <div class="experience__grid">
-            <article class="experience-card fade-in">
-              <span class="experience-card__date">June - August 2025</span>
-              <h3>First Option Electronic System Phils., Inc. internship</h3>
-              <p class="experience-card__location">Pasig City, Metro Manila, Philippines</p>
-              <p>
-                Supported end-to-end surveillance operations, from designing CCTV layouts to
-                coordinating control-room personnel and site-security workflows.
-              </p>
-              <ul>
-                <li>Prepared comprehensive CCTV layout plans for surveillance coverage.</li>
-                <li>Supported control-room operations and personnel coordination.</li>
-                <li>Contributed to site security and operational-efficiency improvements.</li>
-              </ul>
-            </article>
-
-            <article class="experience-card fade-in">
-              <span class="experience-card__date">2026</span>
-              <h3>Capstone project lead and full-system developer</h3>
-              <p>
-                Led and developed MICROTECT end to end: image capture, YOLOv11 inference, backend
-                processing logic, frontend result UI, UX flow, detection visualization, and report
-                generation.
-              </p>
-              <ul>
-                <li>Owned the operator workflow from sample capture to detection review, graph views, and report output.
-                </li>
-                <li>Designed the UI/UX for clear inspection, result reading, and repeatable documentation.</li>
-                <li>Coordinated hardware, software, testing, and technical documentation into one complete system.</li>
-                <li>Earned 1st Place in the 2026 Engineering Capstone Project Exhibit and participated in the 2026 Research Innovation Congress.</li>
-              </ul>
-            </article>
-
-            <article class="experience-card fade-in">
-              <span class="experience-card__date">Ongoing</span>
-              <h3>App projects and technical documentation</h3>
-              <p>
-                Built app experiences like HerCare and KKB Snap and documented them clearly so the
-                portfolio shows what the product is, who it helps, and how the interface supports
-                everyday use.
-              </p>
-              <ul>
-                <li>HerCare combines shift planning, wellness tracking, partner check-ins, and a gentle study timer in
-                  one calm mobile flow.</li>
-                <li>KKB Snap uses React Native, Expo, Supabase PostgreSQL, Realtime, and Mindee OCR for receipt scanning, live item claiming, proportional calculation, and payment QR handoff.</li>
-                <li>Expanded the portfolio with user-facing app work alongside embedded and automation builds.</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section systems" id="skills">
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">Skills</p>
-            <h2 class="section__title">Skills at a glance.</h2>
-            <p class="section__copy">
-              Grouped around embedded systems, computer vision, software development, and workflow automation.
-            </p>
-          </div>
-
-          <div class="systems__grid">
-            <article class="panel system-card fade-in">
-              <span class="system-card__label">01</span>
-              <h3>Embedded systems</h3>
-              <p>
-                ESP32, Arduino UNO, Raspberry Pi 5, sensor integration, motor control systems,
-                LCD/OLED feedback, and hardware-aware firmware logic.
-              </p>
-            </article>
-
-            <article class="panel system-card fade-in">
-              <span class="system-card__label">02</span>
-              <h3>AI and computer vision</h3>
-              <p>
-                YOLOv11, OpenCV, object detection, dataset annotation, model training,
-                AI automation, and result visualization.
-              </p>
-            </article>
-
-            <article class="panel system-card fade-in">
-              <span class="system-card__label">03</span>
-              <h3>Electronics and hardware</h3>
-              <p>
-                Circuit design, MOSFET switching, TP4056 battery systems, DC-DC converters,
-                UV/white LED control, debugging, and physical prototyping.
-              </p>
-            </article>
-
-            <article class="panel system-card fade-in">
-              <span class="system-card__label">04</span>
-              <h3>Software and workflow automation</h3>
-              <p>
-                React Native, Expo, TypeScript, Supabase PostgreSQL, SQL, ServiceNow fundamentals,
-                catalog-item creation, basic Flow Designer, and system administration/navigation.
-              </p>
-            </article>
-          </div>
-
-          <div class="skill-matrix fade-in" aria-label="Skill groups">
-            <article class="skill-column">
-              <span>Programming</span>
-              <p>Python with OpenCV and YOLOv11, C/C++ for Arduino and ESP32, TypeScript, React Native, and SQL</p>
-            </article>
-
-            <article class="skill-column">
-              <span>Embedded</span>
-              <p>ESP32, Arduino UNO, Raspberry Pi 5, sensors, motors, displays</p>
-            </article>
-
-            <article class="skill-column">
-              <span>AI / Vision</span>
-              <p>YOLOv11, Roboflow annotation, model training, object detection, and AI automation</p>
-            </article>
-
-            <article class="skill-column">
-              <span>Tools and Workflow</span>
-              <p>VS Code, Antigravity IDE, Claude Code, Arduino IDE, Excel, Microsoft Office, ServiceNow catalog and Flow Designer, JSON, API integrations, and database management</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section electronics" id="electronics">
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">Electronics lab</p>
-            <h2 class="section__title">A searchable pocket reference for hardware concepts.</h2>
-            <p class="section__copy">
-              This section keeps the site personal to my engineering interests instead of only
-              presenting a standard list of web technologies.
-            </p>
-          </div>
-
-          <div class="electronics__search-container fade-in">
-            <div class="electronics__search-box">
-              <svg class="electronics__search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.35-4.35"></path>
-              </svg>
-              <input type="text" class="electronics__search-input" id="electronicsSearch"
-                placeholder="Search: ESP32, I2C, oscilloscope, PCB design" autocomplete="off">
-            </div>
-          </div>
-
-          <div class="electronics__results" id="electronicsResults"></div>
-
-          <div class="empty-state" id="noResults" hidden>
-            <h3>No electronics entries matched.</h3>
-            <p>Try a component, microcontroller, protocol, or lab tool.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section resume" id="resume">
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">Resume</p>
-            <h2 class="section__title">Resume and contact details.</h2>
-            <p class="section__copy">
-              One-page PDF resume, education, certification progress, core stack, and strongest project evidence.
-            </p>
-          </div>
-
-          <div class="resume__grid">
-            <article class="panel resume__summary fade-in">
-              <span class="resume__label">Candidate summary</span>
-              <h3>Kyle Santos</h3>
-              <p>
-                Electronics Engineering graduate specializing in embedded systems, computer vision,
-                and software development. Experienced in hardware-software solutions using ESP32 and
-                YOLO-based object detection, cross-platform applications, and enterprise workflow automation.
-              </p>
-
-              <div class="resume__actions">
-                <a href="assets/papers/kyle-santos-resume-june-2026-v4.pdf" target="_blank" rel="noreferrer"
-                  class="btn btn--primary">Download Resume</a>
-                <a href="mailto:kylesantos0411@gmail.com" class="btn btn--secondary">Email Kyle</a>
-              </div>
-            </article>
-
-            <aside class="resume__facts fade-in" aria-label="Resume quick facts">
-              <div>
-                <span>Target roles</span>
-                <p>Embedded systems, computer vision, software development, and enterprise workflow automation</p>
-              </div>
-              <div>
-                <span>Strongest evidence</span>
-                <p>First Option Electronic System internship, microplastic detector capstone, HerCare, KKB Snap, and ServiceNow training</p>
-              </div>
-              <div>
-                <span>Education</span>
-                <p>Bachelor of Science in Electronics Engineering, Marikina Polytechnic College, June 2022 - July 2026.</p>
-              </div>
-              <div>
-                <span>Affiliations</span>
-                <p>Institute of Electronics Engineers of the Philippines, Student Member</p>
-              </div>
-              <div>
-                <span>Core stack</span>
-                <p>Python, OpenCV, YOLOv11, C/C++, ESP32, TypeScript, React Native, Expo, Supabase PostgreSQL, SQL, and ServiceNow</p>
-              </div>
-              <div>
-                <span>Certification</span>
-                <p>ServiceNow Micro-Certification - Flows completed June 19, 2026; preparing for the CSA credential</p>
-              </div>
-              <div>
-                <span>Contact</span>
-                <p>San Mateo, Rizal, Philippines | <a href="tel:+639194850794">0919 485 0794</a> | <a
-                    href="mailto:kylesantos0411@gmail.com">kylesantos0411@gmail.com</a></p>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="section contact" id="contact">
-        <div class="container contact__grid">
-          <div class="contact__pitch fade-in">
-            <p class="section__eyebrow">Contact</p>
-            <h2 class="section__title">Ready for embedded systems, AI, and engineering project conversations.</h2>
-            <p class="section__copy">
-              If you are hiring near electronics, embedded systems, AI computer vision,
-              automation, environmental monitoring, or hardware-software prototyping, this is the
-              direction I want to grow in.
-            </p>
-
-            <div class="contact__actions">
-              <a href="mailto:kylesantos0411@gmail.com" class="btn btn--primary">Send Email</a>
-              <a href="tel:+639194850794" class="btn btn--secondary">Call Kyle</a>
-              <a href="https://www.linkedin.com/in/kyle-nero-santos-14287b349/" target="_blank" rel="noreferrer"
-                class="btn btn--secondary">
-                Open LinkedIn
+            <div class="sn-card__actions">
+              <a class="stk-btn stk-btn--oxide stk-btn--sm" href="assets/papers/servicenow-micro-certification-flows.pdf" target="_blank" rel="noreferrer">
+                View Certificate PDF
+                <svg class="ico-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
               </a>
             </div>
-          </div>
+          </article>
 
-          <div class="contact__panel fade-in">
-            <!-- Facebook Profile Button -->
-            <a href="https://www.facebook.com/share/1C7PU3sCpu/?mibextid=wwXIfr" target="_blank" rel="noreferrer" class="contact-card">
-              <div class="contact-card__main">
-                <span class="contact-card__icon contact-card__icon--facebook" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                  </svg>
-                </span>
-                <div class="contact-card__content">
-                  <strong>Facebook Profile</strong>
-                  <span>Direct outreach &amp; community</span>
-                </div>
+          <article class="sn-card">
+            <span class="tape tape--tr" aria-hidden="true"></span>
+            <div>
+              <div class="sn-card__meta sn-card__meta--logo">
+                <img src="assets/images/logos/tech/servicenow.svg" alt="" width="16" height="16">
+                <span>Learning Record · 9 Badges Completed</span>
               </div>
-              <span class="contact-card__chevron" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </span>
-            </a>
-
-            <!-- LinkedIn Profile Button -->
-            <a href="https://www.linkedin.com/in/kyle-nero-santos-14287b349/" target="_blank" rel="noreferrer" class="contact-card">
-              <div class="contact-card__main">
-                <span class="contact-card__icon contact-card__icon--linkedin" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false">
-                    <path d="M5.2 8.5H2.5V21h2.7ZM3.8 3A1.8 1.8 0 1 0 3.8 6.6 1.8 1.8 0 0 0 3.8 3ZM21.5 13.8c0-3.8-2-5.6-4.7-5.6-2.2 0-3.1 1.2-3.7 2V8.5h-2.7V21h2.7v-6.2c0-1.6.3-3.2 2.4-3.2s2.1 1.9 2.1 3.3V21h3.9Z"></path>
-                  </svg>
-                </span>
-                <div class="contact-card__content">
-                  <strong>LinkedIn Profile</strong>
-                  <span>Professional background</span>
-                </div>
-              </div>
-              <span class="contact-card__chevron" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </span>
-            </a>
-
-            <!-- Instagram Button -->
-            <a href="https://www.instagram.com/kaiipuccino" target="_blank" rel="noreferrer" class="contact-card">
-              <div class="contact-card__main">
-                <span class="contact-card__icon contact-card__icon--instagram" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                  </svg>
-                </span>
-                <div class="contact-card__content">
-                  <strong>Instagram (@kaiipuccino)</strong>
-                  <span>Personal &amp; behind-the-scenes</span>
-                </div>
-              </div>
-              <span class="contact-card__chevron" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </span>
-            </a>
-
-            <!-- GitHub Profile Button -->
-            <a href="https://github.com/kylesantos0411" target="_blank" rel="noreferrer" class="contact-card">
-              <div class="contact-card__main">
-                <span class="contact-card__icon contact-card__icon--github" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false">
-                    <path d="M12 2.8a9.2 9.2 0 0 0-2.9 17.9v-2.3c-2 .4-2.5-.8-2.5-.8-.3-.9-.8-1.1-.8-1.1-.7-.5 0-.5 0-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.9 2.2.7.1-.5.3-.9.5-1.1-1.6-.2-3.3-.8-3.3-3.6 0-.8.3-1.5.8-2-.1-.2-.4-1 .1-2 0 0 .7-.2 2.1.8a7.3 7.3 0 0 1 3.8 0c1.5-1 2.1-.8 2.1-.8.5 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.8-1.7 3.4-3.3 3.6.3.2.5.7.5 1.4v2.9A9.2 9.2 0 0 0 12 2.8Z"></path>
-                  </svg>
-                </span>
-                <div class="contact-card__content">
-                  <strong>GitHub Profile</strong>
-                  <span>Source code &amp; repositories</span>
-                </div>
-              </div>
-              <span class="contact-card__chevron" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </span>
-            </a>
-
-            <!-- Quick Action: Copy Email -->
-            <div class="contact-card contact-card--buttonless">
-              <div class="contact-card__main">
-                <span class="contact-card__icon contact-card__icon--copy" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false">
-                    <rect x="8" y="8" width="11" height="12" rx="2"></rect>
-                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path>
-                  </svg>
-                </span>
-                <div class="contact-card__content">
-                  <strong>Copy my email</strong>
-                  <span>kylesantos0411@gmail.com</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn--ghost" id="copyEmailButton">Copy email address</button>
+              <h3>ServiceNow badges and administration foundations</h3>
+              <p>
+                Nine completed badges across the Flows micro-certification and System
+                Administration training track.
+              </p>
             </div>
-          </div>
-        </div>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <div class="container footer__content">
-        <p><span id="currentYear">2026</span> Kyle Santos. Portfolio built around embedded systems, AI computer vision,
-          and real engineering evidence.</p>
-        <a href="#top" class="footer__link">Back to top</a>
+            <div class="sn-callout">
+              Next step: preparing for the Certified System Administrator (CSA) exam.
+            </div>
+
+            <div class="sn-badges-grid" aria-label="9 completed ServiceNow badges">
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-1-micro-cert.png" alt="Micro-Certification Badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>Micro-Certification: Flows</strong>
+                  <span class="tabular">Completed · 2026-06-19</span>
+                </div>
+              </div>
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-2-subflow.png" alt="Create a Subflow badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>Create a Subflow</strong>
+                  <span class="tabular">Completed · 2026-06-19</span>
+                </div>
+              </div>
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-3-flow-fundamentals.png" alt="Flow Fundamentals badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>Flow Fundamentals</strong>
+                  <span class="tabular">Completed · 2026-06-19</span>
+                </div>
+              </div>
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-4-create-flow.png" alt="Create a Flow badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>Create a Flow</strong>
+                  <span class="tabular">Completed · 2026-06-19</span>
+                </div>
+              </div>
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-5-intro-flows.png" alt="Introduction to Flows badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>Introduction to Flows</strong>
+                  <span class="tabular">Completed · 2026-06-19</span>
+                </div>
+              </div>
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-6-admin-fundamentals.png" alt="ServiceNow Administration Fundamentals badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>Administration Fundamentals</strong>
+                  <span class="tabular">Completed · 2026-06-19</span>
+                </div>
+              </div>
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-7-sysadmin-role.png" alt="What Does a System Administrator Do badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>System Administrator Role</strong>
+                  <span class="tabular">Completed · 2026-06-16</span>
+                </div>
+              </div>
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-8-welcome-sn.png" alt="Welcome to ServiceNow badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>Welcome to ServiceNow</strong>
+                  <span class="tabular">Completed · 2026-06-16</span>
+                </div>
+              </div>
+              <div class="sn-badge-tile">
+                <img src="assets/images/credentials/badges/badge-9-get-started.png" alt="Get Started with ServiceNow badge icon" width="44" height="44" loading="lazy">
+                <div class="sn-badge-tile__info">
+                  <strong>Get Started with ServiceNow</strong>
+                  <span class="tabular">Completed · 2025-09-19</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sn-card__actions">
+              <button type="button" class="ghost-link" data-lightbox>
+                <img class="sr-only" src="assets/images/credentials/servicenow-learning-badges.png" alt="Full ServiceNow learning badge transcript showing all 9 completed badges">
+                Open original badge transcript
+                <svg class="ico-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <!-- 8. RESEARCH & HARDWARE SPOTLIGHT (#research) -->
+    <section class="section section-rule" id="research">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__eyebrow">Research</span>
+          <div class="section-head__main">
+            <h2 class="section-head__title">
+              From manual microscopy to <span class="cutout-word">MICROTECT.</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="research-split">
+          <dl class="profile-kv">
+            <div>
+              <dt>Institution</dt>
+              <dd>Marikina Polytechnic College · BS ECE</dd>
+            </div>
+            <div>
+              <dt>Hardware Rig</dt>
+              <dd>Raspberry Pi 5 · HQ Camera · UV/White LEDs</dd>
+            </div>
+            <div>
+              <dt>Benchmarks</dt>
+              <dd class="tabular">Precision 0.826 · Recall 0.733 · mAP@50 0.814</dd>
+            </div>
+          </dl>
+
+          <p class="section-head__lede research-copy">
+            Checking rock salt samples under a manual microscope is slow and varies from run to
+            run. I built the enclosure, controlled lighting stage, YOLOv11 training pipeline,
+            pixel-to-micrometer math, and touchscreen reporting app. The project took 1st Place at
+            the 2026 Engineering Capstone Exhibit.
+          </p>
+        </div>
+
+        <div class="research-plates">
+          <div class="research-plate plate plate--clickable" data-lightbox>
+            <span class="tape tape--tl" aria-hidden="true"></span>
+            <img src="assets/images/microtect/microtect-3d-perspective.jpg" alt="MICROTECT 3D hardware enclosure perspective" loading="lazy">
+          </div>
+          <div class="research-plate plate plate--clickable" data-lightbox>
+            <span class="tape tape--tr" aria-hidden="true"></span>
+            <div class="starburst-badge">MAY<br>2026</div>
+            <img src="assets/images/microtect/microtect-3d-cutaway.jpg" alt="MICROTECT internal optical chamber cutaway" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT — EXACT DRAFTING MAT + FOLDED ENVELOPE + REAL PORTRAIT ID + STAMPED POSTCARDS -->
+    <section class="section section-rule" id="contact">
+      <div class="container">
+        <div class="drafting-mat">
+          <div class="contact-grid">
+            <div>
+              <span class="section-head__eyebrow">Contact</span>
+              <h2 class="section-head__title contact-title">
+                So, what are we <span class="cutout-word">BUILDING?</span>
+              </h2>
+              <p class="section-head__lede">
+                Have a role or a project in mind? Tell me about it.
+              </p>
+
+              <div class="contact-left-bottom">
+                <div>
+                  <div class="envelope-prop">
+                    <div class="envelope-prop__letter" aria-hidden="true"></div>
+                    <button type="button" class="stk-btn stk-btn--oxide stk-btn--sm" data-open-contact>Send a message</button>
+                  </div>
+                  <a href="#work" class="stk-btn stk-btn--slab stk-btn--sm">
+                    See the work
+                    <svg class="ico-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
+                </div>
+
+                <div class="looking-stack">
+                  <div class="looking-card-dark">
+                    <span>Looking for</span>
+                    <strong>FULL-STACK, AI &amp; ECE ROLES</strong>
+                  </div>
+                  <div class="looking-card-light">
+                    <span>Also open to</span>
+                    <strong>Appearo studio systems</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="id-card-wrap">
+              <div class="lanyard-unit">
+                <div class="lanyard-strap" aria-hidden="true"></div>
+                <div class="id-card">
+                  <div class="id-card__stripe" aria-hidden="true">ID CARD</div>
+                  <div class="id-card__inner">
+                    <div class="id-card__org">Marikina Polytechnic College</div>
+                    <img
+                      class="id-card__photo"
+                      src="assets/images/kyle-portrait.png"
+                      alt="Formal portrait photo of Kyle Santos"
+                      width="256"
+                      height="256"
+                      loading="lazy"
+                    >
+                    <h3 class="id-card__name">KYLE<br>SANTOS<span class="id-card__name-dot">.</span></h3>
+                    <p class="id-card__role">BSECE · Systems &amp; AI</p>
+                    <div class="id-card__class tabular">CLASS OF <strong>2026</strong></div>
+                    <div class="id-card__barcode" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="id-counters">
+                <span class="counter-badge counter-badge--dark tabular">07 SYSTEMS</span>
+                <span class="counter-badge counter-badge--oxide tabular">09 BADGES</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="postcards-4">
+                <a class="postcard" href="https://github.com/kylesantos0411" target="_blank" rel="noreferrer">
+                  <span class="tape tape--top" aria-hidden="true"></span>
+                  <span class="postmark" aria-hidden="true">2026</span>
+                  <div class="postcard__top">
+                    <span class="postcard__title">GitHub</span>
+                    <span class="postage-stamp" aria-hidden="true">
+                      <span class="postage-stamp__num">01</span>
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z"/></svg>
+                    </span>
+                  </div>
+                  <div>
+                    <div class="postcard__handle">@kylesantos0411</div>
+                    <div class="mini-gh" id="miniGhGrid" aria-hidden="true"></div>
+                    <div class="postcard__handle tabular" id="ghPostcardCount">823 contributions this year</div>
+                    <span class="postcard__cta">Follow</span>
+                  </div>
+                </a>
+
+                <a class="postcard" href="https://www.linkedin.com/in/kyle-nero-santos-14287b349/" target="_blank" rel="noreferrer">
+                  <span class="tape tape--top" aria-hidden="true"></span>
+                  <span class="postmark" aria-hidden="true">2026</span>
+                  <div class="postcard__top">
+                    <span class="postcard__title">LinkedIn</span>
+                    <span class="postage-stamp" aria-hidden="true">
+                      <span class="postage-stamp__num">02</span>
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.6H3.8V19h3.1V8.6ZM5.4 3.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM20.2 13.1c0-3-1.6-4.7-4.1-4.7-1.6 0-2.5.9-3 1.6V8.6H10V19h3.1v-5.3c0-1.4.4-2.5 1.9-2.5 1.4 0 1.8 1 1.8 2.6V19h3.4v-5.9Z"/></svg>
+                    </span>
+                  </div>
+                  <div>
+                    <div class="postcard__handle">in/kyle-nero-santos<br>KYLE NERO SANTOS</div>
+                    <span class="postcard__cta">Connect</span>
+                  </div>
+                </a>
+
+                <a class="postcard" href="https://www.facebook.com/share/1C7PU3sCpu/?mibextid=wwXIfr" target="_blank" rel="noreferrer">
+                  <span class="tape tape--top" aria-hidden="true"></span>
+                  <span class="postmark" aria-hidden="true">2026</span>
+                  <div class="postcard__top">
+                    <span class="postcard__title">Facebook</span>
+                    <span class="postage-stamp" aria-hidden="true">
+                      <span class="postage-stamp__num">03</span>
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.7v3h2.5V21h3.3Z"/></svg>
+                    </span>
+                  </div>
+                  <div>
+                    <div class="postcard__handle">Direct outreach<br>&amp; community</div>
+                    <span class="postcard__cta">Message</span>
+                  </div>
+                </a>
+
+                <a class="postcard" href="https://www.instagram.com/kaiipuccino" target="_blank" rel="noreferrer">
+                  <span class="tape tape--top" aria-hidden="true"></span>
+                  <span class="postmark" aria-hidden="true">2026</span>
+                  <div class="postcard__top">
+                    <span class="postcard__title">Instagram</span>
+                    <span class="postage-stamp" aria-hidden="true">
+                      <span class="postage-stamp__num">04</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                  </div>
+                  <div>
+                    <div class="postcard__handle">@kaiipuccino<br>Behind the scenes</div>
+                    <span class="postcard__cta">Follow</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="contact-extras">
+                <a class="ghost-link" href="https://appearoph.online" target="_blank" rel="noreferrer">
+                  <img class="brand-inline-logo" src="assets/images/logos/appearo-symbol.svg" alt="" width="15" height="15">
+                  appearoph.online
+                  <svg class="ico-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="ghost-link tabular" href="tel:+639194850794">Call 0919 485 0794</a>
+              </div>
+
+              <button type="button" class="tear-ticket" id="tearTicketBtn" data-email="kylesantos0411@gmail.com">
+                <div class="tear-ticket__main">
+                  <span class="tear-ticket__kicker">ADMIT ONE · DIRECT EMAIL</span>
+                  <span class="tear-ticket__email">kylesantos0411@gmail.com</span>
+                  <span class="tear-ticket__serial tabular">N° 000001</span>
+                </div>
+                <div class="tear-ticket__stub">
+                  <span data-ticket-status>TEAR TO COPY</span>
+                  <span class="tear-ticket__serial tabular">N° 000001</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer section-rule">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col">
+          <h4>Sections</h4>
+          <div class="footer-pills">
+            <a class="footer-pill" href="#work">Work</a>
+            <a class="footer-pill" href="#about">About</a>
+            <a class="footer-pill" href="#journey">Journey</a>
+            <a class="footer-pill" href="#activity">Activity</a>
+            <a class="footer-pill" href="#stack">Stack</a>
+            <a class="footer-pill" href="#credentials">Recognition</a>
+            <a class="footer-pill" href="#research">Research</a>
+            <a class="footer-pill" href="projects.html">All 7</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+            <div class="footer-pills">
+            <a class="footer-pill" href="https://appearoph.online" target="_blank" rel="noreferrer">Appearo</a>
+            <a class="footer-pill" href="https://github.com/kylesantos0411" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="footer-pill" href="https://www.linkedin.com/in/kyle-nero-santos-14287b349/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="footer-pill" href="https://www.facebook.com/share/1C7PU3sCpu/?mibextid=wwXIfr" target="_blank" rel="noreferrer">Facebook</a>
+            <a class="footer-pill" href="https://www.instagram.com/kaiipuccino" target="_blank" rel="noreferrer">Instagram</a>
+            <a class="footer-pill" href="assets/papers/kyle-santos-resume-june-2026-v4.pdf" target="_blank" rel="noreferrer">Resume</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Colophon</h4>
+          <div class="colophon-note">
+            <span class="tape tape--top" aria-hidden="true"></span>
+            Hand-built in vanilla HTML, CSS, and ESM JS. Poured concrete &amp; basalt stone textures
+            paired with Anton, Inter, and IBM Plex Mono.
+            <div class="colophon-actions">
+              <button type="button" class="ghost-link" id="replayIntroBtn">Replay intro ↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <a href="#top" class="stk-btn stk-btn--oxide stk-btn--sm">Back to top ↑</a>
+        </div>
+      </div>
+
+      <div class="footer-well" aria-hidden="true">
+        <span class="cut-letter cut-letter--basalt rot-n2">K</span>
+        <span class="cut-letter cut-letter--slab rot-p1">Y</span>
+        <span class="cut-letter cut-letter--oxide rot-n1">L</span>
+        <span class="cut-letter cut-letter--slab rot-p2">E</span>
+        <span class="cut-letter cut-letter--dot rot-p3">.</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> Kyle Santos · San Mateo, Rizal, Philippines</span>
+        <span>Appearo · Pegfuffins · MICROTECT · TopNotchRN · ECEBoardPal · HerCare · Log Pose TCG</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY DIALOG -->
+  <dialog class="case-dialog" id="caseDialog" aria-label="Project case study">
+    <div class="case-dialog__bar">
+      <span class="case-dialog__crumb tabular" id="caseDialogCrumb">WORK / 01 OF 07</span>
+      <div class="case-dialog__controls">
+        <button type="button" class="circle-nav-btn" id="caseDialogPrev" aria-label="Previous project">←</button>
+        <button type="button" class="circle-nav-btn" id="caseDialogNext" aria-label="Next project">→</button>
+        <button type="button" class="stk-btn stk-btn--basalt stk-btn--sm" id="caseDialogClose">Close</button>
+      </div>
+    </div>
+    <div class="case-dialog__body" id="caseDialogBody"></div>
+  </dialog>
+
+  <!-- DISPATCH MESSAGE DIALOG -->
+  <dialog class="dispatch-dialog" id="contactDialog" aria-label="Send a message to Kyle Santos">
+    <div class="case-dialog__bar">
+      <span class="case-dialog__crumb">DISPATCH · DIRECT MESSAGE</span>
+      <button type="button" class="stk-btn stk-btn--basalt stk-btn--sm" id="contactDialogClose">Close</button>
+    </div>
+    <form class="dispatch-form" id="dispatchForm">
+      <div class="field-group">
+        <label for="msgName">Your Name</label>
+        <input id="msgName" class="field-input" type="text" required placeholder="Alex Rivera">
+      </div>
+      <div class="field-group">
+        <label for="msgEmail">Your Email</label>
+        <input id="msgEmail" class="field-input" type="email" required placeholder="alex@company.com">
+      </div>
+      <div class="field-group">
+        <label for="msgBody">Project or Role Details</label>
+        <textarea id="msgBody" class="field-input" rows="4" required placeholder="Tell me what we are building..."></textarea>
+      </div>
+      <div class="ribbon-card__actions">
+        <button type="submit" class="stk-btn stk-btn--oxide stk-btn--sm">Open in Mail App →</button>
+        <button type="button" class="stk-btn stk-btn--slab stk-btn--sm" id="copyDispatchBtn">Copy draft</button>
+      </div>
+      <p class="dispatch-note">Direct inbox: kylesantos0411@gmail.com</p>
+    </form>
+  </dialog>
+
+  <!-- PHOTO LIGHTBOX DIALOG (WITH PREV / NEXT GALLERY CONTROLS) -->
+  <dialog class="lightbox-dialog" id="lightboxDialog" aria-label="Image viewer">
+    <div class="lightbox-dialog__head">
+      <span id="lightboxCaption">Preview</span>
+      <div class="lightbox-dialog__controls">
+        <span class="lightbox-dialog__count tabular" id="lightboxCount">1 / 1</span>
+        <button type="button" class="circle-nav-btn" id="lightboxPrev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="circle-nav-btn" id="lightboxNext" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="stk-btn stk-btn--slab stk-btn--sm" id="lightboxClose">Close</button>
+      </div>
+    </div>
+    <img class="lightbox-dialog__img" id="lightboxImg" src="assets/images/appearo/appearo-hero-v2.jpg" alt="Expanded preview">
+  </dialog>
 
   <script src="js/main.js"></script>
-  <script src="js/search.js"></script>
+  <script type="module" src="js/projects.mjs"></script>
 </body>
-
 </html>

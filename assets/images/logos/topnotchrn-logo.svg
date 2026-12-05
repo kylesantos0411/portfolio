@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="192" height="192">
+  <defs>
+    <linearGradient id="tnBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140D24"/>
+      <stop offset="100%" stop-color="#090611"/>
+    </linearGradient>
+    <linearGradient id="tnSilver" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4E1F0"/>
+    </linearGradient>
+    <linearGradient id="tnTint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <linearGradient id="tnPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="tnPurpleDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="url(#tnBg)"/>
+  <!-- T Top Bar (Slanted Parallelogram) -->
+  <polygon points="12,44 28,25 65,25 49,44" fill="url(#tnSilver)"/>
+  <!-- T Vertical Stem (Chamfered Bottom) -->
+  <polygon points="34,50 48,50 48,84 34,98" fill="url(#tnSilver)"/>
+  <!-- N Lower-Left Inner Wedge -->
+  <polygon points="55,51 55,78 78,78" fill="url(#tnTint)"/>
+  <!-- N Bold Diagonal Slash -->
+  <polygon points="57,44 69,27 104,80 93,95 62,48" fill="url(#tnPurple)"/>
+  <!-- N Upper-Right Vertical Wedge -->
+  <polygon points="90,27 104,27 104,68 90,47" fill="url(#tnPurpleDeep)"/>
+</svg>

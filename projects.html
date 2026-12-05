@@ -5,104 +5,146 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta
     name="description"
-    content="Project screen for Kyle Santos, featuring embedded systems, AI computer vision, automation, robotics, and software product work."
+    content="Seven projects by Kyle Santos: Appearo, Pegfuffins Order System, MICROTECT, TopNotchRN, ECEBoardPal, HerCare, and Log Pose TCG."
   >
-  <!-- Security: Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com; frame-ancestors 'none'; object-src 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Kyle Santos | Projects</title>
+  <title>Projects (07) | Kyle Santos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="projects-page">
-  <div class="site-shell">
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-sticker" aria-label="Kyle Santos home">
+        KYLE<span class="brand-sticker__dot">.</span>
+      </a>
 
-    <nav class="nav" id="navbar">
-      <div class="container nav__container">
-        <a href="index.html" class="nav__logo" aria-label="Kyle Santos home">
-          <span class="nav__mark">KS</span>
-          <span class="nav__wordmark">Kyle Santos</span>
-        </a>
-
-        <ul class="nav__links" id="navLinks">
-          <li><a href="index.html#about" class="nav__link">About</a></li>
-          <li><a href="#projects" class="nav__link active">Projects</a></li>
-          <li><a href="index.html#experience" class="nav__link">Experience</a></li>
-          <li><a href="index.html#skills" class="nav__link">Skills</a></li>
-          <li><a href="index.html#resume" class="nav__link">Resume</a></li>
-          <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#journey">Journey</a></li>
+          <li><a href="index.html#stack">Stack</a></li>
+          <li><a href="index.html#credentials">Recognition</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="projects.html" class="is-active">All 7 →</a></li>
         </ul>
+      </nav>
 
-        <div class="nav__actions">
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2.25M12 18.75V21M4.22 4.22l1.6 1.6M18.18 18.18l1.6 1.6M3 12h2.25M18.75 12H21M4.22 19.78l1.6-1.6M18.18 5.82l1.6-1.6M12 16.25a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z"/>
-            </svg>
-            <svg class="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.8A8.8 8.8 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z"/>
-            </svg>
-          </button>
-
-          <a href="index.html" class="btn btn--ghost">Back Home</a>
-
-          <button class="nav__mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+      <div class="header-actions">
+        <a href="index.html#contact" class="stk-btn stk-btn--oxide stk-btn--sm">Let's talk</a>
+        <button
+          type="button"
+          class="menu-circle-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
       </div>
-    </nav>
+    </div>
+  </header>
 
-    <main id="top">
-      <section class="section projects projects-screen" id="projects">
-        <div class="container">
-          <div class="section-heading fade-in">
-            <p class="section__eyebrow">Engineering projects</p>
-            <h1 class="section__title">Projects at a glance.</h1>
-            <p class="section__copy">
-              Search, filter, and open each build to review the problem, system design, hardware,
-              software logic, results, and fixes.
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__top">
+      <span class="brand-sticker">KYLE<span class="brand-sticker__dot">.</span></span>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">×</button>
+    </div>
+
+    <ul class="mobile-drawer__list">
+      <li><a href="index.html"><span class="drawer-index">01</span> Home</a></li>
+      <li><a href="index.html#work"><span class="drawer-index">02</span> 3D Work Ribbon</a></li>
+      <li><a href="index.html#about"><span class="drawer-index">03</span> About &amp; Craft</a></li>
+      <li><a href="index.html#stack"><span class="drawer-index">04</span> Stack Wall</a></li>
+      <li><a href="index.html#contact"><span class="drawer-index">05</span> Contact</a></li>
+    </ul>
+
+    <a href="mailto:kylesantos0411@gmail.com" class="stk-btn stk-btn--oxide">Email kylesantos0411@gmail.com</a>
+  </div>
+
+  <main id="top">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__eyebrow">Archive · 07</span>
+          <div class="section-head__main">
+            <h1 class="section-head__title">
+              Every project, <span class="cutout-word">INDEXED.</span>
+            </h1>
+            <p class="section-head__lede">
+              Filter by category or search by stack and features. Click any card to read the full
+              case study and browse its screenshots.
             </p>
           </div>
-
-          <div class="projects__toolbar fade-in">
-            <div class="projects__search">
-              <label class="sr-only" for="projectSearch">Search projects</label>
-              <input
-                type="search"
-                id="projectSearch"
-                class="projects__search-input"
-                placeholder="Search by stack, sensor, project, result, or problem"
-                autocomplete="off"
-              >
-            </div>
-
-            <div class="projects__filters" id="projectFilters" aria-label="Project filters"></div>
-          </div>
-
-          <p class="projects__meta fade-in" id="projectMeta">Loading projects...</p>
-
-          <div class="projects__grid" id="projectsGrid"></div>
-
-          <div class="empty-state" id="projectsEmpty" hidden>
-            <h2>No projects matched that filter.</h2>
-            <p>Try a broader search term or switch back to the full project list.</p>
-          </div>
         </div>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <div class="container footer__content">
-        <p><span id="currentYear">2026</span> Kyle Santos. Projects documented around practical engineering evidence.</p>
-        <a href="#top" class="footer__link">Back to top</a>
+        <div class="toolbar">
+          <label class="sr-only" for="projectSearch">Search projects</label>
+          <input
+            type="search"
+            id="projectSearch"
+            class="search-input"
+            placeholder="Search stack, AIRE, KDS, YOLOv11, Flutter, PWA..."
+            autocomplete="off"
+          >
+          <div class="filter-bar" id="projectFilters" aria-label="Filter projects"></div>
+        </div>
+
+        <p class="projects-meta tabular" id="projectMeta">Loading projects...</p>
+        <div class="archive-grid" id="projectsGrid"></div>
+
+        <div class="empty-state" id="projectsEmpty" hidden>
+          <h2>No projects match that filter.</h2>
+          <p>Try a broader keyword or switch back to All (7).</p>
+        </div>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-rule">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> Kyle Santos · Selected Work Archive</span>
+        <a href="index.html" class="ghost-link">← Back to home</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="case-dialog" id="caseDialog" aria-label="Project case study">
+    <div class="case-dialog__bar">
+      <span class="case-dialog__crumb tabular" id="caseDialogCrumb">WORK / 01 OF 07</span>
+      <div class="case-dialog__controls">
+        <button type="button" class="circle-nav-btn" id="caseDialogPrev" aria-label="Previous project">←</button>
+        <button type="button" class="circle-nav-btn" id="caseDialogNext" aria-label="Next project">→</button>
+        <button type="button" class="stk-btn stk-btn--basalt stk-btn--sm" id="caseDialogClose">Close</button>
+      </div>
+    </div>
+    <div class="case-dialog__body" id="caseDialogBody"></div>
+  </dialog>
+
+  <dialog class="lightbox-dialog" id="lightboxDialog" aria-label="Image viewer">
+    <div class="lightbox-dialog__head">
+      <span id="lightboxCaption">Preview</span>
+      <div class="lightbox-dialog__controls">
+        <span class="lightbox-dialog__count tabular" id="lightboxCount">1 / 1</span>
+        <button type="button" class="circle-nav-btn" id="lightboxPrev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="circle-nav-btn" id="lightboxNext" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="stk-btn stk-btn--slab stk-btn--sm" id="lightboxClose">Close</button>
+      </div>
+    </div>
+    <img class="lightbox-dialog__img" id="lightboxImg" src="assets/images/appearo/appearo-hero-v2.jpg" alt="Expanded preview">
+  </dialog>
 
   <script src="js/main.js"></script>
   <script type="module" src="js/projects.mjs"></script>

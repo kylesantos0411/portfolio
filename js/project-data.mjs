@@ -31,6 +31,24 @@ function toDetails(raw = {}) {
   };
 }
 
+function toMedia(raw = {}, fallbackAlt = "") {
+  const gallery = Array.isArray(raw.gallery)
+    ? raw.gallery
+        .filter((item) => item && item.src)
+        .map((item) => ({
+          src: String(item.src),
+          alt: String(item.alt || fallbackAlt),
+        }))
+    : [];
+
+  return {
+    cover: raw.cover ? String(raw.cover) : gallery[0]?.src || "",
+    coverAlt: String(raw.coverAlt || gallery[0]?.alt || fallbackAlt),
+    aspect: raw.aspect === "portrait" ? "portrait" : "landscape",
+    gallery,
+  };
+}
+
 export function normalizeProject(raw = {}) {
   const name = raw.name || "Untitled Project";
   const repo = raw.repo || "";
@@ -38,6 +56,7 @@ export function normalizeProject(raw = {}) {
   const highlights = toArray(raw.highlights);
   const links = toLinkMap(raw.links);
   const details = toDetails(raw.details);
+  const media = toMedia(raw.media, `${name} preview`);
 
   if (!links.github && repo) {
     links.github = `https://github.com/${repo}`;
@@ -69,6 +88,7 @@ export function normalizeProject(raw = {}) {
   return {
     slug: slugify(raw.slug || name),
     name,
+    logo: raw.logo ? String(raw.logo) : "",
     repo,
     year: Number(raw.year) || new Date().getFullYear(),
     priority: Number(raw.priority) || 999,
@@ -84,6 +104,7 @@ export function normalizeProject(raw = {}) {
     posterEyebrow: raw.posterEyebrow || raw.category || "Project",
     posterNote: raw.posterNote || raw.summary || "",
     kind: raw.kind || "general",
+    media,
     details,
     links,
     searchText,

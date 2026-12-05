@@ -1,22 +1,35 @@
 import {
-  buildProjectStats,
   filterProjects,
   getProjectCategories,
   prepareProjects,
 } from "./project-data.mjs";
 
-const heroStatsElement = document.getElementById("heroStats");
-const projectGridElement = document.getElementById("projectsGrid");
-const projectFiltersElement = document.getElementById("projectFilters");
-const projectSearchElement = document.getElementById("projectSearch");
-const projectMetaElement = document.getElementById("projectMeta");
-const projectsEmptyElement = document.getElementById("projectsEmpty");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const initialProjectSlug = new URLSearchParams(window.location.search).get("project");
+const workPinWrap = document.getElementById("workPinWrap");
+const ribbonStage = document.getElementById("ribbonStage");
+const ribbonTrack = document.getElementById("ribbonTrack");
+const ribbonSegments = document.getElementById("ribbonSegments");
+const ribbonCounter = document.getElementById("ribbonCounter");
+const ribbonPrev = document.getElementById("ribbonPrev");
+const ribbonNext = document.getElementById("ribbonNext");
+
+const archiveGrid = document.getElementById("projectsGrid");
+const projectFilters = document.getElementById("projectFilters");
+const projectSearch = document.getElementById("projectSearch");
+const projectMeta = document.getElementById("projectMeta");
+const projectsEmpty = document.getElementById("projectsEmpty");
+
+const caseDialog = document.getElementById("caseDialog");
+const caseDialogCrumb = document.getElementById("caseDialogCrumb");
+const caseDialogBody = document.getElementById("caseDialogBody");
+const caseDialogPrev = document.getElementById("caseDialogPrev");
+const caseDialogNext = document.getElementById("caseDialogNext");
+const caseDialogClose = document.getElementById("caseDialogClose");
 
 let allProjects = [];
 let activeCategory = "all";
-let pendingProjectSlug = initialProjectSlug;
+let activeIndex = 0;
+let modalIndex = 0;
+let ignoreScrollUntil = 0;
 
 const escapeMap = {
   "&": "&amp;",
@@ -27,163 +40,302 @@ const escapeMap = {
 };
 
 function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (character) => escapeMap[character]);
+  return String(value ?? "").replace(/[&<>"']/g, (char) => escapeMap[char]);
 }
 
-function safeKind(value) {
-  return String(value || "general").replace(/[^a-z0-9-]/gi, "") || "general";
+function pad2(n) {
+  return String(n).padStart(2, "0");
 }
 
-function detailValueTemplate(value) {
-  if (Array.isArray(value)) {
-    if (!value.length) {
-      return "";
-    }
-
-    return `
-      <ul>
-        ${value.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-      </ul>
-    `;
+function plateClassFor(project) {
+  if (project.media.aspect === "portrait") {
+    return "ribbon-card__plate-inner ribbon-card__plate-inner--portrait";
   }
-
-  if (!value) {
-    return "";
+  if (project.slug === "pegfuffins-order-system") {
+    return "ribbon-card__plate-inner ribbon-card__plate-inner--device";
   }
-
-  return `<p>${escapeHtml(value)}</p>`;
+  return "ribbon-card__plate-inner";
 }
 
-function projectDetailsTemplate(project) {
-  const details = project.details || {};
-  const items = [
-    ["Problem", details.problem],
-    ["Solution", details.solution],
-    ["System Architecture", details.architecture],
-    ["Hardware Used", details.hardware],
-    ["Software & Logic", details.software],
-    ["Results", details.results],
-    ["Challenges & Fixes", details.challenges],
-  ];
+const ICON_ARROW_RIGHT =
+  '<svg class="ico-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+const ICON_ARROW_UR =
+  '<svg class="ico-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 
-  const content = items
-    .map(([label, value]) => {
-      const detailContent = detailValueTemplate(value);
+function buildLogoHtml(project, size = "md") {
+  if (!project.logo) return "";
+  return `<span class="project-logo-chip project-logo-chip--${size}"><img src="${escapeHtml(project.logo)}" alt="${escapeHtml(project.name)} logo" loading="lazy" decoding="async"></span>`;
+}
 
-      if (!detailContent) {
-        return "";
-      }
+function buildLinksHtml(project) {
+  const out = [];
+  if (project.links.live) {
+    out.push(
+      `<a class="ghost-link" href="${escapeHtml(project.links.live)}" target="_blank" rel="noreferrer">Live site ${ICON_ARROW_UR}</a>`,
+    );
+  }
+  if (project.links.github) {
+    out.push(
+      `<a class="ghost-link" href="${escapeHtml(project.links.github)}" target="_blank" rel="noreferrer">GitHub ${ICON_ARROW_UR}</a>`,
+    );
+  }
+  if (project.links.notes) {
+    out.push(
+      `<a class="ghost-link" href="${escapeHtml(project.links.notes)}" target="_blank" rel="noreferrer">Paper ${ICON_ARROW_UR}</a>`,
+    );
+  }
+  return out.join("");
+}
 
+// =========================================================================
+// Scroll-Pinned + Interactive 3D Perspective Ribbon Carousel
+// =========================================================================
+function positionFor(index, current, total) {
+  if (index === current) return "active";
+  if (index === (current - 1 + total) % total) return "prev";
+  if (index === (current + 1) % total) return "next";
+  return "hidden";
+}
+
+function isDesktopPinned() {
+  return Boolean(workPinWrap) && window.innerWidth > 980;
+}
+
+function scrollPinToIndex(index) {
+  if (!isDesktopPinned() || allProjects.length <= 1) return;
+  const wrapTop = workPinWrap.getBoundingClientRect().top + window.scrollY;
+  const scrollable = Math.max(1, workPinWrap.offsetHeight - window.innerHeight);
+  const ratio = index / (allProjects.length - 1);
+  ignoreScrollUntil = Date.now() + 550;
+  window.scrollTo({
+    top: wrapTop + ratio * scrollable,
+    behavior: "smooth",
+  });
+}
+
+function setRibbonIndex(nextIndex, { syncScroll = false } = {}) {
+  const total = allProjects.length;
+  if (!total) return;
+  const clamped = ((nextIndex % total) + total) % total;
+  if (clamped !== activeIndex) {
+    activeIndex = clamped;
+    updateRibbonChrome();
+  }
+  if (syncScroll) {
+    scrollPinToIndex(activeIndex);
+  }
+}
+
+function renderRibbon() {
+  if (!ribbonTrack || allProjects.length === 0) return;
+
+  const total = allProjects.length;
+  ribbonTrack.innerHTML = allProjects
+    .map((project, index) => {
+      const pos = positionFor(index, activeIndex, total);
       return `
-        <div class="project-card__case-item">
-          <span>${escapeHtml(label)}</span>
-          ${detailContent}
-        </div>
+        <article
+          class="ribbon-card"
+          data-ribbon-index="${index}"
+          data-pos="${pos}"
+          data-project-slug="${escapeHtml(project.slug)}"
+        >
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <span class="tape tape--tr" aria-hidden="true"></span>
+
+          <div class="ribbon-card__plate plate plate--clickable" data-lightbox data-gallery-slug="${escapeHtml(project.slug)}" data-gallery-idx="0">
+            <div class="${plateClassFor(project)}">
+              <img
+                src="${escapeHtml(project.media.cover)}"
+                alt="${escapeHtml(project.media.coverAlt)}"
+                loading="${index < 3 ? "eager" : "lazy"}"
+                decoding="async"
+              >
+            </div>
+          </div>
+
+          <div>
+            <div class="ribbon-card__meta">
+              <span class="index-pill tabular">${pad2(index + 1)} / ${pad2(total)}</span>
+              <span>${escapeHtml(project.category)} · ${project.year}</span>
+            </div>
+
+            <div class="project-title-row">
+              ${buildLogoHtml(project, "md")}
+              <h3 class="ribbon-card__title">${escapeHtml(project.name)}</h3>
+            </div>
+            <p class="ribbon-card__summary">${escapeHtml(project.summary)}</p>
+
+            <div class="ribbon-card__tags">
+              ${project.tech
+                .slice(0, 5)
+                .map((tech) => `<span class="tool-pill">${escapeHtml(tech)}</span>`)
+                .join("")}
+            </div>
+
+            <div class="ribbon-card__actions">
+              <button
+                type="button"
+                class="stk-btn stk-btn--oxide stk-btn--sm"
+                data-open-case="${escapeHtml(project.slug)}"
+              >
+                View project ${ICON_ARROW_RIGHT}
+              </button>
+              ${buildLinksHtml(project)}
+            </div>
+          </div>
+        </article>
       `;
     })
-    .filter(Boolean)
     .join("");
 
-  if (!content) {
-    return "";
-  }
-
-  return `<div class="project-card__case">${content}</div>`;
-}
-
-function renderHeroStats(stats) {
-  if (!heroStatsElement) {
-    return;
-  }
-
-  const items = [
-    { value: stats.total, label: "public projects" },
-    { value: stats.featured, label: "flagship builds" },
-    { value: stats.categories, label: "focus tracks" },
-    { value: stats.technologies, label: "stack signals" },
-  ];
-
-  heroStatsElement.innerHTML = items
-    .map(
-      (item) => `
-        <li class="hero-stat">
-          <strong>${item.value}</strong>
-          <span>${item.label}</span>
-        </li>
-      `,
-    )
-    .join("");
-}
-
-function closePortfolioSidebar() {
-  const sidebar = document.getElementById("portfolioSidebar");
-
-  if (!sidebar) {
-    return;
-  }
-
-  sidebar.classList.remove("is-open");
-  document.body.classList.remove("portfolio-sidebar-open");
-
-  sidebar
-    .querySelectorAll("[data-sidebar-toggle], [data-sidebar-search]")
-    .forEach((button) => {
-      button.setAttribute("aria-expanded", "false");
+  ribbonTrack.querySelectorAll("[data-ribbon-index]").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      const idx = Number(card.getAttribute("data-ribbon-index"));
+      if (idx !== activeIndex) {
+        event.preventDefault();
+        event.stopPropagation();
+        setRibbonIndex(idx, { syncScroll: true });
+      }
     });
+  });
+
+  bindCaseTriggers(ribbonTrack);
+  updateRibbonChrome();
 }
 
-function showProjectDisplay() {
-  const section = document.getElementById("projects");
+function updateRibbonChrome() {
+  const total = allProjects.length;
+  if (!total) return;
 
-  if (!section) {
-    return;
+  if (ribbonTrack) {
+    ribbonTrack.querySelectorAll("[data-ribbon-index]").forEach((card) => {
+      const idx = Number(card.getAttribute("data-ribbon-index"));
+      card.setAttribute("data-pos", positionFor(idx, activeIndex, total));
+    });
   }
 
-  closePortfolioSidebar();
+  if (ribbonCounter) {
+    ribbonCounter.textContent = `${pad2(activeIndex + 1)} / ${pad2(total)}`;
+  }
 
-  window.requestAnimationFrame(() => {
-    const offset = section.getBoundingClientRect().top + window.scrollY - 84;
+  if (ribbonSegments) {
+    ribbonSegments.innerHTML = allProjects
+      .map(
+        (project, idx) => `
+          <button
+            type="button"
+            class="ribbon-seg ${idx === activeIndex ? "is-active" : ""}"
+            data-seg-index="${idx}"
+            aria-label="Show ${escapeHtml(project.name)}"
+            aria-current="${idx === activeIndex ? "true" : "false"}"
+          ></button>
+        `,
+      )
+      .join("");
 
-    window.scrollTo({
-      top: offset,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
+    ribbonSegments.querySelectorAll("[data-seg-index]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setRibbonIndex(Number(btn.getAttribute("data-seg-index")), { syncScroll: true });
+      });
     });
+  }
+}
+
+// Scroll-Scrubbed Pinning Listener (desktop > 980px)
+if (workPinWrap) {
+  let scrollTick = false;
+  const onPinScroll = () => {
+    scrollTick = false;
+    if (!isDesktopPinned() || allProjects.length <= 1) return;
+    if (Date.now() < ignoreScrollUntil) return;
+
+    const rect = workPinWrap.getBoundingClientRect();
+    const scrollable = Math.max(1, workPinWrap.offsetHeight - window.innerHeight);
+    if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const targetIndex = Math.round(progress * (allProjects.length - 1));
+      if (targetIndex !== activeIndex) {
+        activeIndex = targetIndex;
+        updateRibbonChrome();
+      }
+    }
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTick) {
+        scrollTick = true;
+        requestAnimationFrame(onPinScroll);
+      }
+    },
+    { passive: true },
+  );
+}
+
+ribbonPrev?.addEventListener("click", () => setRibbonIndex(activeIndex - 1, { syncScroll: true }));
+ribbonNext?.addEventListener("click", () => setRibbonIndex(activeIndex + 1, { syncScroll: true }));
+
+// Horizontal swipe on ribbon stage
+if (ribbonStage) {
+  let swipeStartX = 0;
+  let swipeActive = false;
+
+  ribbonStage.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("a, button")) return;
+    swipeActive = true;
+    swipeStartX = event.clientX;
+  });
+
+  ribbonStage.addEventListener("pointerup", (event) => {
+    if (!swipeActive) return;
+    swipeActive = false;
+    const dx = event.clientX - swipeStartX;
+    if (Math.abs(dx) > 48) {
+      setRibbonIndex(dx < 0 ? activeIndex + 1 : activeIndex - 1, { syncScroll: true });
+    }
   });
 }
 
-function showProjectCard(card) {
-  if (!card) {
+// Keyboard Left/Right navigation for ribbon & modal
+document.addEventListener("keydown", (event) => {
+  if (/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) return;
+  if (caseDialog?.open) {
+    if (event.key === "ArrowLeft") renderCaseModal(modalIndex - 1);
+    if (event.key === "ArrowRight") renderCaseModal(modalIndex + 1);
     return;
   }
-
-  setProjectCardOpen(card, true);
-
-  window.requestAnimationFrame(() => {
-    const offset = card.getBoundingClientRect().top + window.scrollY - 84;
-
-    window.scrollTo({
-      top: offset,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  });
-}
-
-function renderProjectFilters(categories) {
-  if (!projectFiltersElement) {
-    return;
+  if (ribbonTrack) {
+    const rect = ribbonTrack.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      if (event.key === "ArrowLeft") setRibbonIndex(activeIndex - 1, { syncScroll: true });
+      if (event.key === "ArrowRight") setRibbonIndex(activeIndex + 1, { syncScroll: true });
+    }
   }
+});
 
-  projectFiltersElement.innerHTML = categories
+// =========================================================================
+// Projects Index Grid (projects.html)
+// =========================================================================
+function renderFilters(categories) {
+  if (!projectFilters) return;
+
+  projectFilters.innerHTML = categories
     .map((category) => {
-      const activeClass = category === activeCategory ? "is-active" : "";
-      const label = category === "all" ? "All" : category;
+      const active = category === activeCategory;
+      const count =
+        category === "all"
+          ? allProjects.length
+          : allProjects.filter((p) => p.category === category).length;
+      const label = category === "all" ? `All (${count})` : `${category} (${count})`;
 
       return `
         <button
           type="button"
-          class="filter-chip ${activeClass}"
+          class="filter-chip tabular ${active ? "is-active" : ""}"
           data-category="${escapeHtml(category)}"
-          aria-pressed="${category === activeCategory ? "true" : "false"}"
+          aria-pressed="${active ? "true" : "false"}"
         >
           ${escapeHtml(label)}
         </button>
@@ -191,253 +343,240 @@ function renderProjectFilters(categories) {
     })
     .join("");
 
-  projectFiltersElement.querySelectorAll("[data-category]").forEach((button) => {
-    button.addEventListener("click", () => {
-      activeCategory = button.dataset.category || "all";
-      renderProjectFilters(categories);
-      renderProjects();
-      showProjectDisplay();
+  projectFilters.querySelectorAll("[data-category]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.getAttribute("data-category") || "all";
+      renderFilters(categories);
+      renderArchive();
     });
   });
 }
 
-function projectCardTemplate(project, index) {
-  const panelId = `project-panel-${project.slug}`;
-  const isPriorityProject = project.priority < 10;
-  const compactHighlights = project.highlights.slice(0, 2);
-  const compactTech = project.tech.slice(0, 5);
-  const badge = project.featured
-    ? '<span class="project-card__badge">Flagship</span>'
-    : '<span class="project-card__badge project-card__badge--muted">Archive</span>';
+function renderArchive() {
+  if (!archiveGrid) return;
 
-  const githubLink = project.links.github
-    ? `<a class="inline-link" href="${escapeHtml(project.links.github)}" target="_blank" rel="noreferrer">GitHub repo</a>`
-    : "";
+  const query = projectSearch ? projectSearch.value : "";
+  const filtered = filterProjects(allProjects, query, activeCategory);
 
-  const liveLink = project.links.live
-    ? `<a class="inline-link" href="${escapeHtml(project.links.live)}" target="_blank" rel="noreferrer">Live build</a>`
-    : "";
+  if (projectMeta) {
+    projectMeta.textContent = `${filtered.length} of ${allProjects.length} projects shown`;
+  }
 
-  const notesLink = project.links.notes && project.name === "MICROTECT"
-    ? `<a class="inline-link" href="${escapeHtml(project.links.notes)}" target="_blank" rel="noreferrer">Research paper</a>`
-    : "";
+  if (filtered.length === 0) {
+    archiveGrid.innerHTML = "";
+    if (projectsEmpty) projectsEmpty.hidden = false;
+    return;
+  }
 
-  return `
-    <article class="project-card project-card--compact ${project.featured ? "project-card--featured" : ""} ${isPriorityProject ? "project-card--priority" : ""} fade-in" data-project-card data-project-slug="${escapeHtml(project.slug)}">
-      <div class="project-card__frame">
-        <div class="project-card__visual" data-kind="${safeKind(project.kind)}">
-          <div class="project-card__visual-top">
-            <span class="project-card__serial">${String(index + 1).padStart(2, "0")}</span>
-            ${badge}
-          </div>
-          <div class="project-card__visual-copy">
-            <p>${escapeHtml(project.posterEyebrow)}</p>
-            <h3>${escapeHtml(project.name)}</h3>
-            <span>${escapeHtml(project.posterNote)}</span>
-          </div>
-        </div>
+  if (projectsEmpty) projectsEmpty.hidden = true;
 
-        <div class="project-card__body">
-          <div class="project-card__meta-row">
-            <span class="project-card__category">${escapeHtml(project.category)}</span>
-            <span class="project-card__status">${escapeHtml(project.status)}</span>
+  archiveGrid.innerHTML = filtered
+    .map((project, index) => {
+      return `
+        <article class="archive-card" data-project-slug="${escapeHtml(project.slug)}">
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <div class="plate plate--clickable" data-lightbox data-gallery-slug="${escapeHtml(project.slug)}" data-gallery-idx="0">
+            <div class="${plateClassFor(project)}">
+              <img
+                src="${escapeHtml(project.media.cover)}"
+                alt="${escapeHtml(project.media.coverAlt)}"
+                loading="${index < 2 ? "eager" : "lazy"}"
+                decoding="async"
+              >
+            </div>
           </div>
 
-          <h3 class="project-card__title">${escapeHtml(project.name)}</h3>
-          <p class="project-card__summary">${escapeHtml(project.summary)}</p>
-
-          <div class="project-card__role">
-            <span>Focus</span>
-            <p>${escapeHtml(project.role)}</p>
+          <div class="ribbon-card__meta">
+            <span class="index-pill tabular">${pad2(index + 1)} / ${pad2(filtered.length)}</span>
+            <span>${escapeHtml(project.category)} · ${escapeHtml(project.status)}</span>
           </div>
 
-          <ul class="project-card__highlights project-card__highlights--compact">
-            ${compactHighlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-          </ul>
+          <div class="project-title-row">
+            ${buildLogoHtml(project, "sm")}
+            <h3 class="ribbon-card__title">${escapeHtml(project.name)}</h3>
+          </div>
+          <p class="ribbon-card__summary">${escapeHtml(project.summary)}</p>
 
-          <div class="project-card__tags project-card__tags--compact">
-            ${compactTech.map((item) => `<span class="tech-tag">${escapeHtml(item)}</span>`).join("")}
+          <div class="ribbon-card__tags">
+            ${project.tech
+              .slice(0, 5)
+              .map((tech) => `<span class="tool-pill">${escapeHtml(tech)}</span>`)
+              .join("")}
           </div>
 
-          <div class="project-card__footer">
-            <div class="project-card__links">
-              ${githubLink}
-              ${liveLink}
-              ${notesLink}
+          <div class="archive-card__footer">
+            <div class="ribbon-card__actions">
+              ${buildLinksHtml(project)}
             </div>
             <button
               type="button"
-              class="project-card__toggle"
-              data-project-toggle
-              aria-expanded="false"
-              aria-controls="${escapeHtml(panelId)}"
+              class="stk-btn stk-btn--oxide stk-btn--sm"
+              data-open-case="${escapeHtml(project.slug)}"
             >
-              <span data-project-toggle-text>View details</span>
+              Case study ${ICON_ARROW_RIGHT}
             </button>
-            <span class="project-card__updated">${escapeHtml(project.updated)}</span>
           </div>
+        </article>
+      `;
+    })
+    .join("");
 
-          <div class="project-card__details" id="${escapeHtml(panelId)}" hidden>
-            <div class="project-card__details-intro">
-              <span>Why it matters</span>
-              <p>${escapeHtml(project.impact)}</p>
-            </div>
+  bindCaseTriggers(archiveGrid);
+}
 
-            <div class="project-card__details-intro">
-              <span>Project highlights</span>
-              <ul>
-                ${project.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-              </ul>
-            </div>
+projectSearch?.addEventListener("input", () => renderArchive());
 
-            ${projectDetailsTemplate(project)}
+// =========================================================================
+// Case Study Graph-Paper Modal (<dialog>)
+// =========================================================================
+function detailBox(label, value, full = false) {
+  if (!value || (Array.isArray(value) && value.length === 0)) return "";
+  const inner = Array.isArray(value)
+    ? `<ul>${value.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+    : `<p>${escapeHtml(value)}</p>`;
 
-            <div class="project-card__tags">
-              ${project.tech.map((item) => `<span class="tech-tag">${escapeHtml(item)}</span>`).join("")}
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
+  return `
+    <div class="case-box ${full ? "case-box--full" : ""}">
+      <h4>${escapeHtml(label)}</h4>
+      ${inner}
+    </div>
   `;
 }
 
-function setProjectCardOpen(card, open) {
-  const button = card.querySelector("[data-project-toggle]");
-  const text = card.querySelector("[data-project-toggle-text]");
-  const panel = button ? document.getElementById(button.getAttribute("aria-controls")) : null;
+function renderCaseModal(index) {
+  if (!caseDialog || !caseDialogBody || !allProjects.length) return;
+  const total = allProjects.length;
+  modalIndex = ((index % total) + total) % total;
+  const project = allProjects[modalIndex];
 
-  if (!button || !panel) {
-    return;
+  if (caseDialogCrumb) {
+    caseDialogCrumb.textContent = `WORK / ${pad2(modalIndex + 1)} OF ${pad2(total)} · ${project.category.toUpperCase()}`;
   }
 
-  card.classList.toggle("project-card--open", open);
-  button.setAttribute("aria-expanded", open ? "true" : "false");
-  panel.hidden = !open;
-
-  if (text) {
-    text.textContent = open ? "Hide details" : "View details";
+  const actions = [];
+  if (project.links.live) {
+    actions.push(
+      `<a class="stk-btn stk-btn--oxide stk-btn--sm" href="${escapeHtml(project.links.live)}" target="_blank" rel="noreferrer">Open live site ${ICON_ARROW_UR}</a>`,
+    );
   }
-}
-
-function bindProjectCards() {
-  if (!projectGridElement) {
-    return;
+  if (project.links.github) {
+    actions.push(
+      `<a class="stk-btn stk-btn--slab stk-btn--sm" href="${escapeHtml(project.links.github)}" target="_blank" rel="noreferrer">GitHub repo ${ICON_ARROW_UR}</a>`,
+    );
   }
-
-  projectGridElement.querySelectorAll("[data-project-card]").forEach((card) => {
-    card.addEventListener("click", (event) => {
-      const interactiveTarget = event.target.closest("a, button, input, textarea, select");
-
-      if (interactiveTarget) {
-        return;
-      }
-
-      card.querySelector("[data-project-toggle]")?.click();
-    });
-  });
-
-  projectGridElement.querySelectorAll("[data-project-toggle]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const card = button.closest("[data-project-card]");
-
-      if (!card) {
-        return;
-      }
-
-      const shouldOpen = button.getAttribute("aria-expanded") !== "true";
-
-      projectGridElement
-        .querySelectorAll("[data-project-card]")
-        .forEach((projectCard) => setProjectCardOpen(projectCard, false));
-
-      setProjectCardOpen(card, shouldOpen);
-    });
-  });
-}
-
-function renderProjects() {
-  if (!projectGridElement || !projectMetaElement || !projectsEmptyElement) {
-    return;
+  if (project.links.notes) {
+    actions.push(
+      `<a class="stk-btn stk-btn--slab stk-btn--sm" href="${escapeHtml(project.links.notes)}" target="_blank" rel="noreferrer">Research paper ${ICON_ARROW_UR}</a>`,
+    );
   }
 
-  const query = projectSearchElement ? projectSearchElement.value : "";
-  const filteredProjects = filterProjects(allProjects, query, activeCategory);
-
-  projectMetaElement.textContent = `${filteredProjects.length} project${
-    filteredProjects.length === 1 ? "" : "s"
-  } shown. Open a card to read the full build details.`;
-
-  if (filteredProjects.length === 0) {
-    projectGridElement.innerHTML = "";
-    projectsEmptyElement.hidden = false;
-    return;
-  }
-
-  projectsEmptyElement.hidden = true;
-  projectGridElement.innerHTML = filteredProjects
-    .map((project, index) => projectCardTemplate(project, index))
+  const galleryHtml = project.media.gallery
+    .map(
+      (item, gIdx) => `
+        <div class="plate plate--clickable" data-lightbox data-gallery-slug="${escapeHtml(project.slug)}" data-gallery-idx="${gIdx}">
+          <div class="${plateClassFor(project)}">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" decoding="async">
+          </div>
+        </div>
+      `,
+    )
     .join("");
-  bindProjectCards();
 
-  requestAnimationFrame(() => {
-    projectGridElement
-      .querySelectorAll(".fade-in")
-      .forEach((element) => element.classList.add("visible"));
+  caseDialogBody.innerHTML = `
+    <div class="case-dialog__top">
+      <div>
+        <div class="project-title-row project-title-row--lg">
+          ${buildLogoHtml(project, "lg")}
+          <h2 class="case-dialog__title">${escapeHtml(project.name)}</h2>
+        </div>
+        <p class="ribbon-card__summary">${escapeHtml(project.summary)}</p>
+        <div class="ribbon-card__tags">
+          ${project.tech.map((t) => `<span class="tool-pill">${escapeHtml(t)}</span>`).join("")}
+        </div>
+        ${actions.length ? `<div class="ribbon-card__actions">${actions.join("")}</div>` : ""}
+      </div>
 
-    if (pendingProjectSlug) {
-      const targetCard = projectGridElement.querySelector(
-        `[data-project-slug="${CSS.escape(pendingProjectSlug)}"]`,
-      );
+      <div class="case-dialog__gallery">
+        ${galleryHtml}
+      </div>
+    </div>
 
-      if (targetCard) {
-        showProjectCard(targetCard);
-        pendingProjectSlug = "";
-      }
-    }
+    <div class="case-details-grid">
+      ${detailBox("Role & Ownership", project.role, true)}
+      ${detailBox("Problem", project.details.problem)}
+      ${detailBox("Solution", project.details.solution)}
+      ${detailBox("System Architecture", project.details.architecture, true)}
+      ${detailBox("Hardware", project.details.hardware)}
+      ${detailBox("Software & Stack", project.details.software)}
+      ${detailBox("Measured Results", project.details.results)}
+      ${detailBox("Challenges & Fixes", project.details.challenges)}
+    </div>
+  `;
+
+  if (typeof caseDialog.showModal === "function") {
+    if (!caseDialog.open) caseDialog.showModal();
+  } else {
+    caseDialog.setAttribute("open", "");
+  }
+}
+
+function openCaseBySlug(slug) {
+  const idx = allProjects.findIndex((p) => p.slug === slug);
+  if (idx >= 0) renderCaseModal(idx);
+}
+
+function bindCaseTriggers(root) {
+  root.querySelectorAll("[data-open-case]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openCaseBySlug(btn.getAttribute("data-open-case"));
+    });
   });
 }
 
-async function loadProjects() {
-  if (!projectGridElement) {
-    return;
-  }
+// Open full project gallery inside multi-slide Lightbox when clicking any project plate
+document.addEventListener("click", (event) => {
+  const plate = event.target.closest("[data-gallery-slug]");
+  if (!plate || typeof window.ksOpenLightbox !== "function") return;
+  const slug = plate.getAttribute("data-gallery-slug");
+  const startIdx = Number(plate.getAttribute("data-gallery-idx")) || 0;
+  const project = allProjects.find((p) => p.slug === slug);
+  if (!project) return;
+  const items = project.media.gallery.length
+    ? project.media.gallery
+    : [{ src: project.media.cover, alt: project.media.coverAlt }];
+  window.ksOpenLightbox(items, startIdx);
+});
+
+caseDialogPrev?.addEventListener("click", () => renderCaseModal(modalIndex - 1));
+caseDialogNext?.addEventListener("click", () => renderCaseModal(modalIndex + 1));
+caseDialogClose?.addEventListener("click", () => caseDialog.close());
+caseDialog?.addEventListener("click", (event) => {
+  if (event.target === caseDialog) caseDialog.close();
+});
+
+async function init() {
+  if (!ribbonTrack && !archiveGrid) return;
 
   try {
     const response = await fetch("data/projects.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
-
     allProjects = prepareProjects(payload.projects || []);
-    renderHeroStats(buildProjectStats(allProjects));
-    renderProjectFilters(getProjectCategories(allProjects));
-    renderProjects();
-  } catch (error) {
-    console.error("Unable to load project data.", error);
 
-    projectMetaElement.textContent = "Project data unavailable";
-    projectGridElement.innerHTML = `
-      <article class="empty-state">
-        <h3>Project data did not load.</h3>
-        <p>Try refreshing the page or opening the site from a local server.</p>
-      </article>
-    `;
+    if (ribbonTrack) renderRibbon();
+    if (archiveGrid) {
+      renderFilters(getProjectCategories(allProjects));
+      renderArchive();
+    }
+
+    bindCaseTriggers(document);
+
+    const slug = new URLSearchParams(window.location.search).get("project");
+    if (slug) openCaseBySlug(slug);
+  } catch (error) {
+    console.error("Failed to load projects", error);
+    if (projectMeta) projectMeta.textContent = "Unable to load project data.";
   }
 }
 
-if (projectSearchElement) {
-  projectSearchElement.addEventListener("input", () => {
-    renderProjects();
-  });
-
-  projectSearchElement.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter") {
-      return;
-    }
-
-    event.preventDefault();
-    renderProjects();
-    showProjectDisplay();
-  });
-}
-
-loadProjects();
+init();

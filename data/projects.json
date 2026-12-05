@@ -1,370 +1,550 @@
 {
   "projects": [
     {
-      "name": "MICROTECT",
-      "repo": "kylesantos0411/MICROTECT",
+      "name": "Appearo",
+      "slug": "appearo",
+      "logo": "assets/images/logos/appearo-symbol.svg",
+      "repo": "",
       "year": 2026,
       "priority": 1,
-      "updated": "Capstone project",
-      "category": "Capstone Research",
+      "updated": "Production Platform",
+      "category": "Platforms & Systems",
+      "status": "Live production",
+      "featured": true,
+      "summary": "Custom business systems platform combining the Appearo storefront, multi-tenant Appearo OS control center, Smart NFC cards, the AIRE embeddable AI assistant, and client workflow automations.",
+      "impact": "Brings physical NFC hardware, client storefronts, and sub-350ms AI lead-capture agents under one managed SaaS platform for Philippine businesses.",
+      "role": "Founder and Full-Stack Systems Architect: frontend studio, Express/Next.js core API, Supabase RLS, AIRE SSE chatbot engine, and NTAG215/216 NFC production",
+      "tech": [
+        "React 19",
+        "Next.js 15",
+        "Express 5",
+        "TypeScript",
+        "Supabase PostgreSQL",
+        "Tailwind CSS v4",
+        "AIRE SSE AI",
+        "NFC (NTAG215/216)"
+      ],
+      "highlights": [
+        "Built AIRE, a 1-line embeddable multi-tenant AI assistant (/chatbot.js) with sub-350ms SSE streaming, document retrieval, and automatic lead capture",
+        "Built the Appearo OS Control Center and Client Hub for multi-tenant subscriptions, manifests, and CRM webhook automations",
+        "Shipped matte-black Smart NFC cards with self-service activation, scrypt-hardened admin auth, and instant tap-to-profile links"
+      ],
+      "media": {
+        "cover": "assets/images/appearo/appearo-hero-v2.jpg",
+        "coverAlt": "Appearo live homepage with custom business systems and matte-black NTAG216 Smart NFC card",
+        "aspect": "landscape",
+        "gallery": [
+          {
+            "src": "assets/images/appearo/appearo-hero-v2.jpg",
+            "alt": "Appearo studio landing page with custom business systems and NTAG216 NFC hardware"
+          },
+          {
+            "src": "assets/images/appearo/appearo-ecosystem-ai.jpg",
+            "alt": "Appearo client modules (Gym NFC check-in, Smart Contact and Review) with the live Appearo AI Assistant open"
+          },
+          {
+            "src": "assets/images/appearo/appearo-ai-pricing.jpg",
+            "alt": "Appearo AI Assistant SaaS tiers (Starter, Growth, Scale) with Smart RAG retrieval and embed key provisioning"
+          },
+          {
+            "src": "assets/images/appearo/appearo-industries.jpg",
+            "alt": "Appearo operational setups by sector covering cafes, restaurants, and fitness gyms"
+          },
+          {
+            "src": "assets/images/appearo/appearo-aire-live.png",
+            "alt": "Appearo AIRE AI Assistant overview with sub-350ms streaming and 1-line embed"
+          }
+        ]
+      },
+      "details": {
+        "problem": "Small and mid-sized businesses juggle disconnected websites, manual inquiry replies, paper business cards, and scattered spreadsheets with no shared automation.",
+        "solution": "Built one platform that pairs a client studio, the Appearo OS operator cockpit, Smart NFC cards, and AIRE, an embeddable AI assistant grounded strictly in each client's pricing and policy documents.",
+        "architecture": "React 19 Studio & Next.js 15 Control Center -> Express 5 Core API -> Supabase PostgreSQL with multi-tenant RLS -> AIRE RAG/SSE engine (/chatbot.js + webhook lead sync) & NTAG215/216 NDEF card routing.",
+        "hardware": [
+          "NTAG215 & NTAG216 (13.56 MHz) matte-black PVC Smart NFC cards",
+          "Acrylic counter tap stands with embedded NFC antennas",
+          "Dynamic QR fallback tags"
+        ],
+        "software": "React 19, Next.js 15 App Router, Express 5 TypeScript API, Supabase Auth + Postgres RLS, scrypt session hardening, zero-dependency /chatbot.js embed loader, and SSE token streaming.",
+        "results": [
+          "Live in production at appearoph.online powering client deployments including Pegfuffins and MEP CORP",
+          "Delivered sub-350ms SSE streaming responses in AIRE with extractive fallback when no LLM key is bound",
+          "Locked down production with zero client-side service keys, strict CSP/HSTS headers, and multi-tenant isolation"
+        ],
+        "challenges": [
+          "Enforcing tenant data isolation across shared Supabase tables using Row Level Security and scoped embed keys",
+          "Keeping the embeddable AIRE script dependency-free so it drops into any client website without CSS or JS conflicts",
+          "Standardizing physical NTAG encoding and tap QA across iOS Safari and Android Chrome"
+        ]
+      },
+      "posterEyebrow": "Flagship platform",
+      "posterNote": "Appearo OS | AIRE AI | Smart NFC | Automations",
+      "kind": "platform",
+      "links": {
+        "live": "https://appearoph.online"
+      }
+    },
+    {
+      "name": "Pegfuffins Order System",
+      "slug": "pegfuffins-order-system",
+      "logo": "assets/images/logos/pegfuffins-logo.jpg",
+      "repo": "",
+      "year": 2026,
+      "priority": 2,
+      "updated": "Hospitality Operations",
+      "category": "Platforms & Systems",
+      "status": "Client deployment",
+      "featured": true,
+      "summary": "Mobile-first QR and NFC table ordering app with Maya and counter payment gating, a live Kitchen Display System (KDS), and role-based store operations.",
+      "impact": "Stops unpaid kitchen tickets and cuts counter lines for a live cafe while staying inside Supabase free-tier bandwidth limits.",
+      "role": "Full-Stack Developer and Systems Architect: customer ordering UI, payment verification gate, KDS realtime queue, and egress optimization",
+      "tech": [
+        "Next.js 15",
+        "React 19",
+        "TypeScript",
+        "Supabase Realtime",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "QR / NFC Tables"
+      ],
+      "highlights": [
+        "Enforced Payments Before Preparation: no order enters the KDS until cashier staff approve Maya proof or log counter payment",
+        "Auto-assigns dine-in tables via QR/NFC with In-Store GPS checks, Call Staff alerts, and drink/food modifier selection",
+        "Ships a shared iPad staff workspace for 49 menu items across 9 categories, live Kitchen Queue, Sales Reports, and End-of-Day closeout"
+      ],
+      "media": {
+        "cover": "assets/images/pegfuffins/pegfuffins-ipad-menu.png",
+        "coverAlt": "Pegfuffins Ordering System iPad staff workspace with 49 menu items across 9 categories in Live Store Mode",
+        "aspect": "landscape",
+        "gallery": [
+          {
+            "src": "assets/images/pegfuffins/pegfuffins-ipad-menu.png",
+            "alt": "Pegfuffins iPad staff workspace: Menu & Categories manager (49 items, 9 categories, Live Store Mode)"
+          },
+          {
+            "src": "assets/images/pegfuffins/pegfuffins-ipad-overview.png",
+            "alt": "Pegfuffins iPad Today at a Glance overview with payment checks and the Payments Before Preparation policy"
+          },
+          {
+            "src": "assets/images/pegfuffins/pegfuffins-iphone-table.png",
+            "alt": "Pegfuffins iPhone customer table ordering screen auto-assigned to Table 03 via QR/NFC with Call Staff"
+          },
+          {
+            "src": "assets/images/pegfuffins/pegfuffins-iphone-customize.png",
+            "alt": "Pegfuffins mobile item customization sheet with size, sweetener, and oat milk modifiers"
+          }
+        ]
+      },
+      "details": {
+        "problem": "Busy cafe counters lose time taking manual orders, checking Maya e-wallet screenshots, and keeping unpaid tickets out of the kitchen.",
+        "solution": "Built a table-aware QR and NFC ordering web app with a two-step payment check that sends paid orders straight to a live Kitchen Display System.",
+        "architecture": "Table QR/NFC Tap -> Next.js 15 Mobile Ordering UI -> Payment Gate (Maya proof upload or Counter Pay) -> Cashier Verification Queue -> Supabase Realtime -> Kitchen KDS -> Live Customer Order Tracker.",
+        "hardware": [
+          "Tabletop QR & NFC order stands",
+          "Kitchen tablet KDS display"
+        ],
+        "software": "Next.js 15 App Router, React 19, TypeScript, Tailwind CSS, Supabase PostgreSQL + Realtime channels, password-scoped staff role routing (Owner, Cashier, Kitchen), and automated production verification tests.",
+        "results": [
+          "Shipped a 4-role restaurant workflow (Customer, Cashier, Kitchen KDS, Owner) backed by a 30+ point production checklist",
+          "Kept 100% of kitchen releases payment-gated with zero unpaid tickets",
+          "Gave customers live 5 to 8 minute prep-to-pickup status updates"
+        ],
+        "challenges": [
+          "Building a state machine where rejected Maya screenshots let customers re-upload right away without losing their cart",
+          "Keeping Supabase bandwidth low with strict image sizing, lean realtime payloads, and cache headers"
+        ]
+      },
+      "posterEyebrow": "Hospitality operations",
+      "posterNote": "Next.js 15 | Supabase Realtime | Payment Gate | KDS",
+      "kind": "platform",
+      "links": {}
+    },
+    {
+      "name": "MICROTECT",
+      "slug": "microtect",
+      "repo": "kylesantos0411/MICROTECT",
+      "year": 2026,
+      "priority": 3,
+      "updated": "1st Place Capstone",
+      "category": "Hardware & AI",
       "status": "AI hardware prototype",
       "featured": true,
-      "summary": "An automated optical detection system for identifying microplastics in rock salt using computer vision and an embedded Raspberry Pi workflow.",
-      "impact": "Positions the portfolio around real engineering systems that integrate AI, physical hardware, environmental monitoring, and operator-facing software.",
-      "role": "Capstone project lead, full-system developer, frontend UI/UX, backend processing logic, AI workflow, and hardware integration",
+      "summary": "Automated optical detection unit that identifies and counts microplastics in rock salt using YOLOv11 computer vision on a Raspberry Pi 5 rig.",
+      "impact": "Won 1st Place at the 2026 Engineering Capstone Exhibit by replacing slow, manual microscopy with a repeatable hardware-software inspection setup.",
+      "role": "Capstone Project Lead: hardware enclosure and optical rig, Raspberry Pi 5 integration, YOLOv11 training pipeline, operator touchscreen UI, and research paper",
       "tech": [
         "Python",
-        "OpenCV",
         "YOLOv11",
+        "OpenCV",
         "Raspberry Pi 5",
         "HQ Camera Module",
-        "UV/white LED control",
+        "UV/White LED Control",
         "Roboflow"
       ],
       "highlights": [
-        "Detected and quantified microplastic particles using YOLOv11 and optical imaging",
-        "Integrated Raspberry Pi 5, camera module, lighting control, and real-time UI",
-        "Developed the full operator workflow from image capture and detection to frontend UI, graph views, and reports"
+        "Reached 69.71% mean detection consistency across multi-trial rock salt samples with 0.826 precision, 0.733 recall, and 0.814 mAP@50",
+        "Combined a Raspberry Pi 5, HQ Camera Module, controlled UV/white illumination, and a 7-inch touchscreen operator UI",
+        "Automated pixel-to-micrometer particle sizing, MP/g concentration math, and PDF inspection reports"
       ],
-      "details": {
-        "problem": "Manual microscopy for microplastic inspection is slow, inconsistent, and difficult to repeat across multiple rock salt samples.",
-        "solution": "Build a compact AI-assisted inspection system that captures sample images, detects particles, visualizes findings, and supports report generation.",
-        "architecture": "Sample tray and optical capture setup -> Raspberry Pi 5 image processing -> backend detection and measurement logic -> YOLOv11 result handling -> touchscreen frontend UI -> report and graph outputs.",
-        "hardware": [
-          "Raspberry Pi 5",
-          "HQ camera module",
-          "LED lamp/ring light",
-          "7-inch LCD monitor",
-          "Acrylic/wooden prototype enclosure",
-          "sampling containers and Petri dishes"
-        ],
-        "software": "YOLOv11 detection pipeline with annotated training data, OpenCV image handling, backend processing logic, bounding-box identification, pixel-to-micrometer conversion, frontend result UI, UX flow, real-time feedback, graph views, and report generation.",
-        "results": [
-          "Conducted multi-trial testing across different sample sources",
-          "Computed mean detection consistency of 69.71% based on microplastic count",
-          "Model performance: precision 0.826, recall 0.733, and mAP@50 of 0.814",
-          "Reduced dependence on fully manual visual inspection"
-        ],
-        "challenges": [
-          "Improved optical detection through controlled imaging and illumination",
-          "Handled varied particle appearance through dataset annotation and model evaluation",
-          "Designed the UI/UX around fast inspection, visualization, result reading, and documentation"
+      "media": {
+        "cover": "assets/images/microtect/microtect-detection-ui.png",
+        "coverAlt": "MICROTECT YOLOv11 microplastic detection interface with particle bounding boxes and counts",
+        "aspect": "landscape",
+        "gallery": [
+          {
+            "src": "assets/images/microtect/microtect-detection-ui.png",
+            "alt": "MICROTECT live YOLOv11 detection UI and particle count output"
+          },
+          {
+            "src": "assets/images/credentials/microtect-1st-place-certificate.jpg",
+            "alt": "Marikina Polytechnic College Certificate of Recognition: 1st Place Engineering Capstone Project Exhibit, May 14, 2026"
+          },
+          {
+            "src": "assets/images/microtect/microtect-3d-perspective.jpg",
+            "alt": "MICROTECT 3D hardware enclosure perspective render"
+          },
+          {
+            "src": "assets/images/microtect/microtect-3d-cutaway.jpg",
+            "alt": "MICROTECT internal optical chamber and Raspberry Pi cutaway"
+          }
         ]
       },
-      "posterEyebrow": "Featured capstone",
-      "posterNote": "AI detection | Raspberry Pi | environmental monitoring",
-      "kind": "vision",
+      "details": {
+        "problem": "Manual microscopy for checking microplastics in retail rock salt is slow, subjective, and hard to repeat across lab trials.",
+        "solution": "Built a self-contained optical inspection box with controlled lighting, a Raspberry Pi HQ camera, YOLOv11 detection, and a touchscreen reporting app.",
+        "architecture": "Sample Tray & Controlled Illumination -> Raspberry Pi 5 + HQ Camera Capture -> OpenCV Preprocessing -> YOLOv11 Particle Detection & Micrometer Conversion -> Touchscreen UI, Graphs & PDF Report.",
+        "hardware": [
+          "Raspberry Pi 5",
+          "Raspberry Pi HQ Camera Module",
+          "UV & white LED ring lighting",
+          "7-inch LCD touchscreen monitor",
+          "Custom acrylic/wood optical enclosure",
+          "Petri dishes and sample trays"
+        ],
+        "software": "Python, OpenCV image pipeline, Roboflow-annotated YOLOv11 weights, pixel-to-micrometer sizing, MP/g concentration math, touchscreen UI, and automated PDF inspection reports.",
+        "results": [
+          "1st Place, Engineering Capstone Project Exhibit (Marikina Polytechnic College, May 14, 2026)",
+          "Measured 69.71% mean detection consistency across multi-source rock salt trials",
+          "Model benchmarks: Precision 0.826, Recall 0.733, mAP@50 of 0.814"
+        ],
+        "challenges": [
+          "Cutting glare and keeping lighting even across salt crystals using diffused UV and white LEDs",
+          "Detecting irregular microplastic fibers and fragments through iterative dataset annotation and validation",
+          "Keeping inference and UI responsiveness steady on embedded Raspberry Pi 5 hardware"
+        ]
+      },
+      "posterEyebrow": "Engineering capstone",
+      "posterNote": "YOLOv11 | Raspberry Pi 5 | 0.814 mAP@50",
+      "kind": "hardware",
       "links": {
         "github": "https://github.com/kylesantos0411/MICROTECT",
         "notes": "assets/papers/microtect-research-paper-may-2026.pdf"
       }
     },
     {
+      "name": "TopNotchRN",
+      "slug": "topnotchrn",
+      "logo": "assets/images/logos/topnotchrn-logo.svg",
+      "repo": "",
+      "year": 2026,
+      "priority": 4,
+      "updated": "Board Exam PWA",
+      "category": "EdTech & Board Prep",
+      "status": "Live web app",
+      "featured": true,
+      "summary": "Adaptive PNLE and NCLEX-RN mock board app with 1,438 clinical items, 14 timed optical ZipGrade exams, 156 PRC TOS mastery gates, 695 emergency scenarios, a Mistake Vault, and an Appearo AI Tutor.",
+      "impact": "Helps Philippine nursing reviewees practice under BON Res. No. 10, s. 2025 exam pacing with daily focus checklists, weakness tracking, and clinical AI coaching.",
+      "role": "Full-Stack Product Engineer: optical ZipGrade exam engine, 156-subtopic mastery gates, Today's Focus analytics, Supabase sync, and Appearo AI Tutor integration",
+      "tech": [
+        "JavaScript (ESM)",
+        "HTML5 / CSS3",
+        "PWA / Service Worker",
+        "Supabase Auth & Sync",
+        "Appearo AI Tutor",
+        "Python Data Pipeline"
+      ],
+      "highlights": [
+        "Includes 14 timed Mock Boards with an interactive ZipGrade bubble sheet, 156 PRC TOS Topic Mastery gates (8/10 to pass + 3D flip cards), and 695 Emergency Nursing scenarios",
+        "Has a Today's Focus goal checklist, Critical Gap weakness tracking, Mistake Vault re-drills, 12 achievements, and 100-item Daily AI Adaptive Boards",
+        "Embeds the Appearo-powered TopNotchRN AI Tutor synced to user weaknesses with Socratic Hint, Board Trap, and Priority Assessment modes"
+      ],
+      "media": {
+        "cover": "assets/images/topnotchrn/topnotchrn-ai-tutor.jpg",
+        "coverAlt": "TopNotchRN Today's Focus checklist, Critical Gap analytics, and live Appearo Clinical AI Tutor",
+        "aspect": "landscape",
+        "gallery": [
+          {
+            "src": "assets/images/topnotchrn/topnotchrn-ai-tutor.jpg",
+            "alt": "TopNotchRN Today's Focus paired with the Appearo-powered Clinical AI Tutor drawer"
+          },
+          {
+            "src": "assets/images/topnotchrn/topnotchrn-mock-board.jpg",
+            "alt": "TopNotchRN 100-item PNLE mock board with optical ZipGrade bubble sheet and per-question AI Tutor"
+          },
+          {
+            "src": "assets/images/topnotchrn/topnotchrn-topic-mastery.jpg",
+            "alt": "TopNotchRN Topic Mastery across 156 PRC TOS subtopics with an 8/10 pass gate"
+          },
+          {
+            "src": "assets/images/topnotchrn/topnotchrn-todays-focus.jpg",
+            "alt": "TopNotchRN Today's Focus goal checklist and Critical Gap weakness weights"
+          },
+          {
+            "src": "assets/images/topnotchrn/topnotchrn-achievements.jpg",
+            "alt": "TopNotchRN clinical specialist rank progression and 12 unlockable milestones"
+          },
+          {
+            "src": "assets/images/topnotchrn/topnotchrn-auth.jpg",
+            "alt": "TopNotchRN portal sign-in and zero-login 3-question PNLE clinical triage preview"
+          }
+        ]
+      },
+      "details": {
+        "problem": "Nursing board reviewees rely on static PDFs and scattered handouts that have no exam timer, weak-topic diagnostics, or on-demand rationale help.",
+        "solution": "Built an installable offline board review app with proportional NP1 to NP5 mock exams, instant rationales, topic mastery tracking, and an embedded AI tutor.",
+        "architecture": "Installable PWA Frontend -> Modular Question Bank Engine (1,438 items across 156 PRC TOS subtopics) -> Topic Mastery & Daily AI Exam Generator -> Supabase Auth/Sync & Appearo AI Tutor API.",
+        "hardware": [],
+        "software": "Vanilla ESM JavaScript SPA, Service Worker offline caching, Supabase cloud profile sync, Python question bank shuffler and proportional balancer, and Appearo AI Tutor integration.",
+        "results": [
+          "Deployed live at topnotchrn.vercel.app covering 1,438 clinical items and 156 PRC TOS subtopics",
+          "Wrote Python verification scripts that balance answer choices and check rationales across 15+ exam sets",
+          "Works offline and installs on mobile and desktop via PWA manifest"
+        ],
+        "challenges": [
+          "Removing answer-choice letter bias across 1,438 nursing items with automated balancing scripts",
+          "Keeping timed exam sessions intact offline and syncing mastery history once back online"
+        ]
+      },
+      "posterEyebrow": "Nursing board prep",
+      "posterNote": "1,438 Items | 156 TOS Subtopics | AI Tutor | PWA",
+      "kind": "edtech",
+      "links": {
+        "live": "https://topnotchrn.vercel.app"
+      }
+    },
+    {
+      "name": "ECEBoardPal",
+      "slug": "eceboardpal",
+      "logo": "assets/images/logos/eceboardpal-logo.png",
+      "repo": "",
+      "year": 2026,
+      "priority": 5,
+      "updated": "Board Exam PWA",
+      "category": "EdTech & Board Prep",
+      "status": "Installable PWA",
+      "featured": true,
+      "summary": "PRC Electronics Engineering (ECE) review app with 11 GEAS and EST subjects, 150-question timed ZipGrade A to E mock boards, 149 procedural formula drills, an AI Study Planner, a PDF Exam Generator, and an Appearo AI Tutor.",
+      "impact": "Gives ECE reviewees randomized numeric drills, KaTeX formula sheets, Casio fx-991 keystroke tips, and adaptive study schedules built from my own BS ECE training.",
+      "role": "Creator and Lead Developer: procedural formula engines, KaTeX concept guides, ZipGrade optical sheet UI, AI Studio planner/PDF generator, and Appearo AI Tutor",
+      "tech": [
+        "JavaScript (ESM)",
+        "KaTeX / LaTeX",
+        "HTML5 / CSS3",
+        "PWA / Service Worker",
+        "Appearo AI Tutor",
+        "PDF Exam Generator"
+      ],
+      "highlights": [
+        "Covers 11 PRC ECE subjects across 149 formula mastery sets with procedural 'Fresh Numbers' regeneration across 5 difficulty levels (Direct to Board Trap)",
+        "Pairs 150-question timed Exam and Practice Modes with an optical A to E bubble sheet, KaTeX Concept Guides, and common board exam traps",
+        "Includes AI Studio (multi-exam coverage predictor, Pomodoro mission tracker, PDF Exam Generator) plus an Appearo AI Tutor with Casio fx-991 keystroke tips"
+      ],
+      "media": {
+        "cover": "assets/images/eceboardpal/ece-landing.jpg",
+        "coverAlt": "ECEBoardPal PRC ECE board exam portal covering 11 subjects and 118+ formula drills",
+        "aspect": "landscape",
+        "gallery": [
+          {
+            "src": "assets/images/eceboardpal/ece-landing.jpg",
+            "alt": "ECEBoardPal PRC ECE portal landing and Google/Email sync sign-in"
+          },
+          {
+            "src": "assets/images/eceboardpal/ece-formula-drills.jpg",
+            "alt": "ECEBoardPal procedural Formula Mastery Drills across 149 engineering mastery sets with Fresh Numbers"
+          },
+          {
+            "src": "assets/images/eceboardpal/ece-practice-sheet.jpg",
+            "alt": "ECEBoardPal 150-question timed GEAS mock board with optical A to E ZipGrade bubble sheet"
+          },
+          {
+            "src": "assets/images/eceboardpal/ece-ai-tutor.jpg",
+            "alt": "ECEBoardPal Appearo AI Assistant citing PRC textbooks and Casio fx-991 keystrokes"
+          },
+          {
+            "src": "assets/images/eceboardpal/ece-ai-studio.jpg",
+            "alt": "ECEBoardPal AI Studio Study Planner, Exam Coverage Predictor, and PDF Exam Generator"
+          },
+          {
+            "src": "assets/images/eceboardpal/ece-concept-guide.jpg",
+            "alt": "ECEBoardPal Concept Guide with KaTeX formula tables, intuition notes, and common board exam traps"
+          }
+        ]
+      },
+      "details": {
+        "problem": "ECE board reviewees need repeated calculation drills across Calculus, Circuits, Semiconductors, and Communications, since memorizing static questions fails when exam numbers change.",
+        "solution": "Built an engineering study app with procedural formula generators, ZipGrade mock boards, topic reviews, and an AI tutor that walks through step-by-step calculations.",
+        "architecture": "Offline-first PWA Study Desk -> Modular Topic Generators (Math, GEAS, Electronics, EST) -> Interactive Exam / Practice Engine + Study Planner -> Appearo AI Tutor & AI Exam Generator API.",
+        "hardware": [],
+        "software": "Modular ESM JavaScript architecture, custom procedural question generators across 15+ engineering topics, Service Worker offline caching, auth gate, and Vercel serverless endpoints.",
+        "results": [
+          "Shipped 15+ engineering topic review modules covering Calculus, Differential Equations, Circuits, Digital, Fiber Optics, RF/Microwave, and Antennas",
+          "Combined 118+ formula drills with ZipGrade optical sheet simulation and automated study scheduling",
+          "Tested responsive study flows across desktop (1440px), tablet (768px), and mobile (390px) viewports"
+        ],
+        "challenges": [
+          "Writing deterministic problem generators that randomize circuit and RF parameters while keeping exact numeric answers",
+          "Keeping dense equations and multi-step solutions readable on small phone screens"
+        ]
+      },
+      "posterEyebrow": "ECE licensure portal",
+      "posterNote": "EST & GEAS | 118 Formula Drills | AI Tutor | PWA",
+      "kind": "edtech",
+      "links": {}
+    },
+    {
       "name": "HerCare",
+      "slug": "hercare",
       "repo": "kylesantos0411/HerCare",
       "year": 2026,
-      "priority": 2,
-      "updated": "Personal software project",
-      "category": "Software Product",
+      "priority": 6,
+      "updated": "Android Mobile App",
+      "category": "Mobile Apps",
       "status": "Android-ready app",
-      "featured": true,
-      "summary": "A soft, supportive care companion app built around shift planning, wellness tracking, partner check-ins, and a gentle study timer in one calm mobile experience.",
-      "impact": "Shows product thinking, empathy in software design, frontend implementation, and the ability to turn a personal care idea into a complete Android-ready app.",
-      "role": "Product concept, frontend development, mobile UX, Android packaging, and partner-sharing flow design",
+      "featured": false,
+      "summary": "Personal care companion Android app with shift planning, hydration and sleep tracking, quick partner check-ins, meal logs, and a study timer.",
+      "impact": "Packages clean React and TypeScript mobile flows into a native Android build backed by Capacitor and Supabase.",
+      "role": "Product Designer and Mobile Developer: UX flows, React 19 frontend, Capacitor Android packaging, and Supabase partner sync",
       "tech": [
-        "React",
+        "React 19",
         "TypeScript",
         "Vite",
         "Capacitor Android",
         "Supabase",
-        "AI-assisted development"
+        "Mobile UX"
       ],
       "highlights": [
-        "Combined shift planning, wellness tracking, partner check-ins, and a gentle study timer in one mobile flow",
-        "Built a calm interface with reusable screens, dark mode support, and supportive copy",
-        "Prepared the app for Android delivery with Capacitor plus Supabase-backed sharing and reminders"
+        "Combines shift schedules, daily hydration and sleep tracking, partner check-ins, and study timers in one mobile app",
+        "Built reusable mobile screens with light/dark modes, privacy controls, and local reminders",
+        "Packaged for Android via Capacitor with Supabase Auth and Postgres partner sharing"
       ],
-      "details": {
-        "problem": "Long and draining shifts can make it hard to keep up with care routines, study focus, and partner communication in one manageable place.",
-        "solution": "Build a soft, supportive care companion app that brings shift planning, wellness tracking, partner check-ins, and a gentle study timer together in one calm mobile experience.",
-        "architecture": "React frontend -> local and product state -> Supabase Auth and Postgres for partner sharing -> Capacitor Android package -> local notifications and reminder flows.",
-        "hardware": [],
-        "software": "React 19 and TypeScript interface built with Vite, packaged through Capacitor for Android, with Supabase handling auth, partner sync, and reminder-related features.",
-        "results": [
-          "Created a working Android-ready care companion app",
-          "Covered core flows such as shift planning, wellness signals, partner sharing, and study support",
-          "Built experience with frontend architecture, state handling, notifications, and Android packaging"
-        ],
-        "challenges": [
-          "Kept the interface calm and simple instead of overloading it with too many features",
-          "Balanced emotional context with a practical app structure that still feels usable every day",
-          "Designed partner-aware sharing and reminder flows without losing the personal tone of the app"
+      "media": {
+        "cover": "assets/images/hercare/hercare-wellness.png",
+        "coverAlt": "HerCare mobile wellness screen tracking shift hydration and sleep logs",
+        "aspect": "portrait",
+        "gallery": [
+          {
+            "src": "assets/images/hercare/hercare-wellness.png",
+            "alt": "HerCare wellness tracking screen with hydration and sleep logs"
+          },
+          {
+            "src": "assets/images/hercare/hercare-meals.png",
+            "alt": "HerCare meal and shift fuel tracking screen"
+          },
+          {
+            "src": "assets/images/hercare/hercare-home.png",
+            "alt": "HerCare home screen with night duty shift card and quick partner check-ins"
+          }
         ]
       },
-      "posterEyebrow": "Personal app",
-      "posterNote": "Shift planning | partner care | Android",
-      "kind": "care",
+      "details": {
+        "problem": "Long shifts and tight study schedules make it hard to keep up with hydration, sleep, and partner check-ins across noisy, cluttered apps.",
+        "solution": "Built an Android companion that puts shift schedules, daily wellness logs, shared check-ins, and a study timer in one simple layout.",
+        "architecture": "React 19 + TypeScript UI (Vite) -> Local State & Reminders -> Supabase Auth & PostgreSQL Partner Sync -> Capacitor Android Native Build.",
+        "hardware": [],
+        "software": "React 19, TypeScript, Vite, Capacitor Android runtime, local notification scheduling, and Supabase backend sync.",
+        "results": [
+          "Shipped an Android-ready build covering shift, wellness, meal, and partner check-in flows",
+          "Kept full dark-mode parity and fast single-tap logging across all core screens"
+        ],
+        "challenges": [
+          "Keeping every screen quick to read during long shifts without extra widgets",
+          "Supporting partner-shared reminders and check-ins while keeping personal logs private"
+        ]
+      },
+      "posterEyebrow": "Mobile companion",
+      "posterNote": "React 19 | Capacitor Android | Supabase",
+      "kind": "mobile",
       "links": {
         "github": "https://github.com/kylesantos0411/HerCare"
       }
     },
     {
-      "name": "KKB Snap",
-      "repo": "kylesantos0411/KKB-Snap",
-      "year": 2026,
-      "priority": 3,
-      "updated": "June 2026",
-      "category": "Software Product",
-      "status": "MVP",
-      "featured": true,
-      "summary": "A cross-platform receipt-splitting app with receipt scanning, live item claiming, proportional bill calculation, and payment QR handoff.",
-      "impact": "Makes shared receipts easier to scan, divide, claim, calculate, and settle in real time.",
-      "role": "Product development, frontend implementation, OCR integration, and realtime backend integration",
-      "tech": [
-        "TypeScript",
-        "React Native",
-        "Expo",
-        "Supabase PostgreSQL",
-        "Realtime",
-        "Mindee OCR"
-      ],
-      "highlights": [
-        "Scans receipts with Mindee OCR",
-        "Supports live item claiming and proportional bill calculation",
-        "Provides payment QR handoff and real-time shared expense data"
-      ],
-      "details": {
-        "problem": "Manually entering receipt items, tracking claims, and calculating each person's share makes group payments slow and error-prone.",
-        "solution": "Scan the receipt, let participants claim items live, calculate proportional totals, and hand off payment through a QR flow.",
-        "architecture": "React Native and Expo interface -> Mindee OCR receipt extraction -> Supabase PostgreSQL and Realtime -> proportional calculation -> payment QR handoff.",
-        "hardware": [],
-        "software": "TypeScript, React Native, Expo Router, Supabase Auth, PostgreSQL, Realtime, Edge Functions, and Mindee OCR.",
-        "results": [
-          "Built an end-to-end host and guest flow from authentication and receipt scanning through item claiming and settlement",
-          "Added realtime exclusive item claims, proportional tax and tip allocation, and centavo-exact reconciliation",
-          "Implemented GCash and Maya receive-QR handoff with fallback account details"
-        ],
-        "challenges": [
-          "Turning OCR output into a clean, editable receipt workflow",
-          "Synchronizing live item claims while keeping proportional totals accurate"
-        ]
-      },
-      "posterEyebrow": "Bill-splitting app",
-      "posterNote": "React Native | Expo | Supabase | Mindee OCR",
-      "kind": "app",
-      "links": {
-        "github": "https://github.com/kylesantos0411/KKB-Snap"
-      }
-    },
-    {
-      "name": "SENTIA",
-      "repo": "kylesantos0411/SENTIA",
-      "year": 2026,
-      "priority": 4,
-      "updated": "Desktop Application",
-      "category": "AI Desktop Application",
-      "status": "Windows desktop build",
-      "featured": true,
-      "summary": "A local, privacy-first desktop AI assistant powered by Google Gemma 3 via Ollama, featuring engineering domain intelligence, persistent memory, and OS automation.",
-      "impact": "Empowers engineers with 100% offline, zero-cloud-leakage technical intelligence, circuit calculation solvers, and native OS automation in a modern glassmorphic interface.",
-      "role": "Desktop application architecture, Electron & React frontend, Node IPC dispatch logic, Ollama LLM integration, and electronics engineering prompt engineering",
-      "tech": [
-        "Electron",
-        "React",
-        "Node.js",
-        "Ollama",
-        "Google Gemma 3",
-        "JavaScript",
-        "Tailwind CSS",
-        "IPC"
-      ],
-      "highlights": [
-        "Runs locally with zero cloud API reliance using Ollama and Google Gemma 3 (1B/4B)",
-        "Features dedicated Engineering Mode for RC filter calculations, ESP32 pinout matrices, and circuit math",
-        "Includes secure whitelisted OS system control and persistent multi-session memory storage"
-      ],
-      "details": {
-        "problem": "Commercial AI assistants require constant internet access, introduce latency, and risk leaking proprietary engineering data, circuit schematics, and personal codebases to third-party clouds.",
-        "solution": "Build a native desktop application combining Electron, React, and local Ollama inference with Google Gemma, equipped with domain-specific engineering tools and safe local OS system control.",
-        "architecture": "React User Interface -> Electron Preload Bridge -> Main Process IPC Handlers -> Local Ollama REST API (localhost:11434) -> Google Gemma 3 inference engine; Child Process executor with strict command whitelist; Persistent JSON sessions in ~/.sentia/.",
-        "hardware": [],
-        "software": "Electron runtime with contextIsolation and webSecurity enabled, React UI with custom dark glassmorphic styling, Node.js IPC channels, Ollama local REST client, regex-based intent classification, and formula solver modules.",
-        "results": [
-          "Achieved responsive local inference (~42ms per token) on consumer hardware without internet connectivity",
-          "Integrated specialized engineering calculation helpers for cut-off frequencies, resonance, and Ohm's law",
-          "Protected user data with 100% on-device session storage and whitelisted action execution"
-        ],
-        "challenges": [
-          "Preventing unauthorized command execution by enforcing a strict command whitelist and argument isolation",
-          "Balancing Electron memory footprint while sustaining concurrent Ollama streaming responses",
-          "Designing an intuitive glassmorphic interface that accommodates both technical terminal output and natural conversational flow"
-        ]
-      },
-      "posterEyebrow": "Local AI assistant",
-      "posterNote": "Electron | React | Ollama | Google Gemma 3",
-      "kind": "software",
-      "links": {
-        "github": "https://github.com/kylesantos0411/SENTIA"
-      }
-    },
-    {
       "name": "Log Pose TCG",
+      "slug": "log-pose-tcg",
+      "logo": "assets/images/logos/log-pose-tcg-logo.jpg",
       "repo": "kylesantos0411/log-pose-tcg",
       "year": 2026,
-      "priority": 5,
-      "updated": "Mobile Application",
-      "category": "Mobile Application",
+      "priority": 7,
+      "updated": "Flutter Mobile App",
+      "category": "Mobile Apps",
       "status": "Flutter & Supabase app",
-      "featured": true,
-      "summary": "A mobile-first collection tracker, card pricing intelligence app, and deck builder for One Piece Trading Card Game players and collectors.",
-      "impact": "Solves collector pricing uncertainty with automated Japanese market (Yuyutei) currency conversion, collection portfolio valuation, and multi-set card indexing.",
-      "role": "Mobile frontend architecture, Riverpod state management, Supabase integration, card data normalization, and market price pipeline",
+      "featured": false,
+      "summary": "One Piece TCG collection tracker, deck builder, and 5-market price app covering 82 sets (including Vintage Carddass) with live PHP conversion across Yuyu-tei, Cardmarket, eBay, SNKRDUNK, and PSA 10.",
+      "impact": "Gives Philippine One Piece TCG collectors live multi-market PHP prices, 7D/1M/3M price charts, Base vs. Alt Art lookups, and binder/trade tracking in one app.",
+      "role": "Mobile and Data Pipeline Engineer: Flutter/Riverpod architecture, Supabase schema, and automated 5-market price and catalog ingestion",
       "tech": [
         "Flutter",
         "Dart",
         "Riverpod",
         "Supabase",
         "GoRouter",
-        "CachedNetworkImage",
         "FL Chart",
-        "Automated Scraping"
+        "5-Market Price Sync"
       ],
       "highlights": [
-        "Built mobile-first collection management with live PHP portfolio valuation and analytics",
-        "Integrated real-time card database with set filters, rarity sorting, and multi-select addition",
-        "Synchronized Japanese Yuyutei market prices and Limitless TCG datasets through automated pipeline"
+        "Indexes 82 sets (20 Boosters, 36 Starter Decks, 5 Extra, and 19 Vintage 1999 to 2001 Carddass sets) up through OP-17 / EB05",
+        "Tracks live PHP pricing and 7D/1M/3M charts across Yuyu-tei, Cardmarket, eBay, SNKRDUNK Grade A, and PSA 10 with Base vs. Alt Art switching",
+        "Includes binder collection tracking, a deck builder, favorites, friends and trades, and an in-app admin panel"
       ],
-      "details": {
-        "problem": "TCG collectors and competitive players in the Philippines struggle to find accurate, up-to-date Japanese card values, track high-value binder portfolios, and search across rapid set releases.",
-        "solution": "Develop a dedicated Flutter mobile application featuring real-time market pricing in PHP/JPY, multi-set card filtering, quick-select collection adding, and tournament deck creation.",
-        "architecture": "Flutter Mobile UI (Riverpod + GoRouter) -> Supabase PostgreSQL DB -> Automated Card Ingest Pipeline (Limitless TCG scraper + Yuyutei price matching) -> Real-time Portfolio Valuation Engine.",
-        "hardware": [],
-        "software": "Flutter SDK 3.4+, Riverpod state management, Supabase Auth & PostgreSQL, GoRouter navigation, Caching image layers, and Node.js card sync workers with cron automation.",
-        "results": [
-          "Indexed comprehensive One Piece TCG sets from OP-01 through current expansions",
-          "Delivered instant search with color, rarity, leader, and attribute filtering",
-          "Integrated collection analytics tracking total binder value, unique card count, and monthly value shifts"
-        ],
-        "challenges": [
-          "Matching disparate card naming conventions between English releases and Japanese Yuyutei catalog numbers",
-          "Maintaining smooth, 60fps scrolling performance across large card image grids on budget mobile devices",
-          "Designing an additive multi-select card addition workflow without disrupting the existing card browsing experience"
+      "media": {
+        "cover": "assets/images/log-pose-tcg/log-pose-card-detail-v2.jpg",
+        "coverAlt": "Log Pose TCG card detail screen for Jewelry Bonney EB05-001 with live multi-market PHP pricing",
+        "aspect": "portrait",
+        "gallery": [
+          {
+            "src": "assets/images/log-pose-tcg/log-pose-card-detail-v2.jpg",
+            "alt": "Log Pose TCG card detail with translated effects and live Yuyu-tei, eBay, SNKRDUNK, and PSA 10 prices"
+          },
+          {
+            "src": "assets/images/log-pose-tcg/log-pose-market-chart.jpg",
+            "alt": "Log Pose TCG 5-market PHP price history chart and Base vs. Alt Art comparison"
+          },
+          {
+            "src": "assets/images/log-pose-tcg/log-pose-latest-cards.jpg",
+            "alt": "Log Pose TCG latest released cards grid (OP-15 to OP-17 / EB05) with live PHP prices"
+          },
+          {
+            "src": "assets/images/log-pose-tcg/log-pose-home-v2.jpg",
+            "alt": "Log Pose TCG main hub covering All 82 Sets, Collection, Decks, Favorites, Latest, and Friends"
+          },
+          {
+            "src": "assets/images/log-pose-tcg/log-pose-sets.jpg",
+            "alt": "Log Pose TCG Sets & Decks directory including Booster, Starter Deck, Extra, and Vintage Carddass"
+          }
         ]
       },
-      "posterEyebrow": "TCG mobile app",
-      "posterNote": "Flutter | Dart | Supabase | Yuyutei market sync",
-      "kind": "app",
+      "details": {
+        "problem": "One Piece TCG collectors and players in the Philippines have to manually check Yuyu-tei, Cardmarket, eBay, SNKRDUNK, and PSA just to price one card or binder.",
+        "solution": "Built a Flutter mobile app with an 82-set catalog, automated 5-market PHP price sync, historical trend charts, Base/Alt Art switching, and deck/trade tracking.",
+        "architecture": "Flutter Mobile UI (Riverpod + GoRouter + FL Chart) -> Supabase PostgreSQL -> Automated Multi-Market Price & Card Sync Workers (Yuyu-tei, Cardmarket, eBay, SNKRDUNK, PSA) -> PHP Portfolio & Trend Engine.",
+        "hardware": [],
+        "software": "Flutter SDK, Dart, Riverpod state management, GoRouter navigation, CachedNetworkImage, FL Chart, Supabase Auth/Postgres, and automated multi-source price sync workers.",
+        "results": [
+          "Indexed 82 One Piece TCG sets (20 Boosters, 36 Starters, 5 Extra, and 19 Vintage 1999 to 2001 Carddass sets) through OP-17 / EB05",
+          "Delivered live PHP pricing and 7D/1M/3M charts across Yuyu-tei, Cardmarket, eBay, SNKRDUNK, and PSA 10",
+          "Shipped Collection binder, Decks, Favorites, Friends & Trades, and Admin tools in one dark-mode Flutter build"
+        ],
+        "challenges": [
+          "Matching inconsistent card names and parallel-art IDs between English releases and Japanese Yuyu-tei codes",
+          "Keeping 60fps scrolling smooth across image-heavy card grids on mid-range phones"
+        ]
+      },
+      "posterEyebrow": "Flutter mobile app",
+      "posterNote": "Flutter | Riverpod | Supabase | Yuyutei Sync",
+      "kind": "mobile",
       "links": {
         "github": "https://github.com/kylesantos0411/log-pose-tcg"
       }
-    },
-    {
-      "name": "TapAndGo — NFC Review & Landing Platform",
-      "repo": "kylesantos0411/TapAndGo",
-      "year": 2026,
-      "priority": 6,
-      "updated": "IoT & Web Platform",
-      "category": "IoT & Web Platform",
-      "status": "Live client platform",
-      "featured": true,
-      "summary": "A smart NFC contactless business card and landing page system that turns physical taps into instant 5-star Google reviews and social follows for local cafes.",
-      "impact": "Supercharges in-person customer conversion for local businesses by bridging physical NFC tap hardware with high-converting mobile micro-sites and automated Google Places review scrapers.",
-      "role": "End-to-end founder & developer: physical NFC card programming, mobile-responsive landing pages, headless Puppeteer review scraper, and client admin CMS",
-      "tech": [
-        "NFC (NTAG215/216)",
-        "JavaScript (ESM)",
-        "HTML5/CSS3",
-        "Tailwind CSS",
-        "Puppeteer",
-        "Node.js",
-        "Express",
-        "Google Places API",
-        "Supabase"
-      ],
-      "highlights": [
-        "Programmed NTAG215/216 NFC physical cards and dynamic QR backup routing directly to review workflows",
-        "Engineered ultra-fast, mobile-first brand landing micro-sites with instant Google Review intent launchers",
-        "Built automated Puppeteer scraper extracting live Google Maps business ratings, operating hours, and customer reviews"
-      ],
-      "details": {
-        "problem": "Brick-and-mortar cafes and retail shops struggle to collect positive Google reviews at the point of sale because asking customers to search and rate manually causes over 90% drop-off.",
-        "solution": "Deploy pre-programmed NFC tap cards and counter stands that instantly trigger a streamlined mobile landing page or direct Google Review rating prompt the second a phone is tapped.",
-        "architecture": "Customer taps physical NFC Card -> Smartphone reads NDEF URL -> Micro-landing page renders cached business profile -> 1-click Google Review modal triggers native Maps/Browser rating dialog; Puppeteer scraper refreshes live reviews and operating hours periodically into client configuration.",
-        "hardware": [
-          "NTAG215 and NTAG216 high-frequency (13.56MHz) NFC PVC Cards",
-          "Acrylic counter tap stands with embedded NFC antenna tags",
-          "Dual-frequency dynamic QR backup stickers"
-        ],
-        "software": "Modern JavaScript with Tailwind CSS design tokens, Node.js & Express server, Puppeteer-core headless browser automation for Google Maps extraction, Supabase client configuration store, and a client self-service admin portal.",
-        "results": [
-          "Successfully launched live production client deployments including Kape Session (Sta. Elena, Marikina City)",
-          "Streamlined review submission flow from a 4-step search process into a single tap",
-          "Created unified multi-client tenant system with client configuration JSON schemas"
-        ],
-        "challenges": [
-          "Bypassing aggressive Google Maps anti-bot challenge walls without paid Enterprise API overhead using specialized headless Chromium flags",
-          "Optimizing initial HTML/CSS load time under 300ms so customer smartphones open the review prompt instantaneously upon physical tap",
-          "Handling different NFC antenna positions and OS permission prompts between iOS Safari and Android Chrome"
-        ]
-      },
-      "posterEyebrow": "NFC smart platform",
-      "posterNote": "NFC Cards | Google Reviews | Puppeteer scraper | Mobile web",
-      "kind": "automation",
-      "links": {
-        "github": "https://github.com/kylesantos0411/TapAndGo"
-      }
-    },
-    {
-      "name": "Smart Pet Feeder System",
-      "repo": "",
-      "year": 2026,
-      "priority": 7,
-      "updated": "Automation prototype",
-      "category": "Automation",
-      "status": "Mechatronics build",
-      "featured": false,
-      "summary": "An automated feeding prototype using ultrasonic and LDR sensing, servo-controlled dispensing, buzzer alerts, and OLED status feedback.",
-      "impact": "Demonstrates practical automation with sensing, actuation, feedback, and user-visible system state.",
-      "role": "Hardware logic, sensor-actuator integration, prototype feedback flow",
-      "tech": [
-        "Arduino",
-        "Ultrasonic sensor",
-        "LDR sensor",
-        "Servo motor",
-        "Buzzer",
-        "OLED display"
-      ],
-      "highlights": [
-        "Used ultrasonic and light sensing to support feeding decisions",
-        "Controlled servo motors for dispensing actions",
-        "Added buzzer and OLED feedback for user awareness"
-      ],
-      "details": {
-        "problem": "Pet feeding can be inconsistent when owners are busy or away, especially without a simple way to see system status.",
-        "solution": "Create a sensor-assisted feeder that controls dispensing, reports status, and alerts users during operation.",
-        "architecture": "Sensors -> microcontroller decision logic -> servo dispensing -> buzzer and OLED feedback.",
-        "hardware": [
-          "Arduino-compatible controller",
-          "ultrasonic sensor",
-          "LDR sensor",
-          "servo motor",
-          "buzzer",
-          "OLED display"
-        ],
-        "software": "Control logic for sensor readings, dispensing timing, servo movement, notification states, and OLED status messages.",
-        "results": [
-          "Built an automated dispensing flow with clear local feedback",
-          "Combined sensing and actuation in a complete physical prototype"
-        ],
-        "challenges": [
-          "Coordinated timing between sensor reads, servo movement, and feedback",
-          "Used display and buzzer states to make the device easier to understand during testing"
-        ]
-      },
-      "posterEyebrow": "Smart automation",
-      "posterNote": "Sensors | servo control | OLED status",
-      "kind": "automation",
-      "links": {}
     }
   ]
 }
