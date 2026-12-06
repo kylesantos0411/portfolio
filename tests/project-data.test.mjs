@@ -158,6 +158,26 @@ test("data/projects.json contains exactly the 7 curated projects with valid loca
     existsSync(resolve(root, "assets/images/credentials/microtect-1st-place-certificate.jpg")),
     "Missing 1st Place MICROTECT certificate photo",
   );
+  assert.ok(
+    existsSync(resolve(root, "assets/images/favicon.svg")),
+    "Missing brand favicon.svg",
+  );
+  for (const pdf of [
+    "assets/papers/kyle-santos-resume-june-2026-v4.pdf",
+    "assets/papers/microtect-research-paper-may-2026.pdf",
+    "assets/papers/servicenow-micro-certification-flows.pdf",
+  ]) {
+    assert.ok(existsSync(resolve(root, pdf)), `Missing required PDF: ${pdf}`);
+  }
+  const readmeText = readFileSync(resolve(root, "README.md"), "utf8");
+  const jsonText = readFileSync(resolve(root, "data/projects.json"), "utf8");
+  for (const deadUrl of [
+    "pegfuffins-order-system.vercel.app",
+    "log-pose-tcg.vercel.app",
+  ]) {
+    assert.ok(!readmeText.includes(deadUrl), `Dead URL in README.md: ${deadUrl}`);
+    assert.ok(!jsonText.includes(deadUrl), `Dead URL in data/projects.json: ${deadUrl}`);
+  }
   for (let i = 1; i <= 9; i += 1) {
     const badgeFiles = [
       "badge-1-micro-cert.png",
