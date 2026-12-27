@@ -254,18 +254,32 @@ function updateRibbonChrome() {
   }
 }
 
-// Scroll-Scrubbed Pinning Listener (desktop > 980px)
+// Scroll-Scrubbed Pinning Listener (desktop > 980px, cached geometry — zero layout reads on scroll)
 if (workPinWrap) {
   let scrollTick = false;
+  let pinTop = 0;
+  let pinScrollable = 1;
+
+  const updatePinMetrics = () => {
+    const rect = workPinWrap.getBoundingClientRect();
+    pinTop = rect.top + window.scrollY;
+    pinScrollable = Math.max(1, workPinWrap.offsetHeight - window.innerHeight);
+  };
+
+  updatePinMetrics();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(updatePinMetrics).observe(workPinWrap);
+  }
+  window.addEventListener("resize", updatePinMetrics, { passive: true });
+
   const onPinScroll = () => {
     scrollTick = false;
     if (!isDesktopPinned() || allProjects.length <= 1) return;
     if (Date.now() < ignoreScrollUntil) return;
 
-    const rect = workPinWrap.getBoundingClientRect();
-    const scrollable = Math.max(1, workPinWrap.offsetHeight - window.innerHeight);
-    if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+    const scrolledIntoPin = window.scrollY - pinTop;
+    if (scrolledIntoPin >= 0 && scrolledIntoPin <= pinScrollable) {
+      const progress = scrolledIntoPin / pinScrollable;
       const targetIndex = Math.round(progress * (allProjects.length - 1));
       if (targetIndex !== activeIndex) {
         activeIndex = targetIndex;
