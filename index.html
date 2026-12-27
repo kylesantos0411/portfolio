@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/appearo/appearo-hero-v2.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json">
     {
@@ -243,6 +244,8 @@
                 <img
                   class="hero-preview__img"
                   src="assets/images/appearo/appearo-hero-v2.jpg"
+                  fetchpriority="high"
+                  decoding="async"
                   alt="Appearo live homepage with custom business systems and matte-black NTAG216 Smart NFC card"
                   width="1440"
                   height="900"
@@ -1022,7 +1025,7 @@
                     <div class="id-card__org">Marikina Polytechnic College</div>
                     <img
                       class="id-card__photo"
-                      src="assets/images/kyle-portrait.png"
+                      src="assets/images/kyle-portrait.webp"
                       alt="Formal portrait photo of Kyle Santos"
                       width="256"
                       height="256"
@@ -1262,7 +1265,7 @@
     <img class="lightbox-dialog__img" id="lightboxImg" src="assets/images/appearo/appearo-hero-v2.jpg" alt="Expanded preview">
   </dialog>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
   <script type="module" src="js/projects.mjs"></script>
 </body>
 </html>

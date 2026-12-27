@@ -51,7 +51,7 @@
             "alt": "Appearo operational setups by sector covering cafes, restaurants, and fitness gyms"
           },
           {
-            "src": "assets/images/appearo/appearo-aire-live.png",
+            "src": "assets/images/appearo/appearo-aire-live.webp",
             "alt": "Appearo AIRE AI Assistant overview with sub-350ms streaming and 1-line embed"
           }
         ]
@@ -113,24 +113,24 @@
         "Ships a shared iPad staff workspace for 49 menu items across 9 categories, live Kitchen Queue, Sales Reports, and End-of-Day closeout"
       ],
       "media": {
-        "cover": "assets/images/pegfuffins/pegfuffins-ipad-menu.png",
+        "cover": "assets/images/pegfuffins/pegfuffins-ipad-menu.webp",
         "coverAlt": "Pegfuffins Ordering System iPad staff workspace with 49 menu items across 9 categories in Live Store Mode",
         "aspect": "landscape",
         "gallery": [
           {
-            "src": "assets/images/pegfuffins/pegfuffins-ipad-menu.png",
+            "src": "assets/images/pegfuffins/pegfuffins-ipad-menu.webp",
             "alt": "Pegfuffins iPad staff workspace: Menu & Categories manager (49 items, 9 categories, Live Store Mode)"
           },
           {
-            "src": "assets/images/pegfuffins/pegfuffins-ipad-overview.png",
+            "src": "assets/images/pegfuffins/pegfuffins-ipad-overview.webp",
             "alt": "Pegfuffins iPad Today at a Glance overview with payment checks and the Payments Before Preparation policy"
           },
           {
-            "src": "assets/images/pegfuffins/pegfuffins-iphone-table.png",
+            "src": "assets/images/pegfuffins/pegfuffins-iphone-table.webp",
             "alt": "Pegfuffins iPhone customer table ordering screen auto-assigned to Table 03 via QR/NFC with Call Staff"
           },
           {
-            "src": "assets/images/pegfuffins/pegfuffins-iphone-customize.png",
+            "src": "assets/images/pegfuffins/pegfuffins-iphone-customize.webp",
             "alt": "Pegfuffins mobile item customization sheet with size, sweetener, and oat milk modifiers"
           }
         ]
@@ -187,12 +187,12 @@
         "Automated pixel-to-micrometer particle sizing, MP/g concentration math, and PDF inspection reports"
       ],
       "media": {
-        "cover": "assets/images/microtect/microtect-detection-ui.png",
+        "cover": "assets/images/microtect/microtect-detection-ui.webp",
         "coverAlt": "MICROTECT YOLOv11 microplastic detection interface with particle bounding boxes and counts",
         "aspect": "landscape",
         "gallery": [
           {
-            "src": "assets/images/microtect/microtect-detection-ui.png",
+            "src": "assets/images/microtect/microtect-detection-ui.webp",
             "alt": "MICROTECT live YOLOv11 detection UI and particle count output"
           },
           {
@@ -471,7 +471,7 @@
     {
       "name": "Log Pose TCG",
       "slug": "log-pose-tcg",
-      "logo": "assets/images/logos/log-pose-tcg-logo.jpg",
+      "logo": "assets/images/logos/log-pose-tcg-logo.webp",
       "repo": "kylesantos0411/log-pose-tcg",
       "year": 2026,
       "priority": 7,

@@ -91,15 +91,26 @@
     });
   }
 
-  // 1. Right-Edge Custom Scrollbar Rail
+  // 1. Right-Edge Custom Scrollbar Rail (cached dimensions, zero layout reads during scroll)
   const railThumb = document.getElementById("scrollRailThumb");
   if (railThumb) {
     let ticking = false;
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    let trackHeight = Math.max(60, window.innerHeight - 68 - 54);
+
+    const updateRailMetrics = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      trackHeight = Math.max(60, window.innerHeight - 68 - 54);
+    };
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(updateRailMetrics).observe(document.body);
+    }
+    window.addEventListener("resize", updateRailMetrics, { passive: true });
+
     const syncRail = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const trackHeight = Math.max(60, window.innerHeight - 68 - 54);
-      railThumb.style.transform = `translateY(${(ratio * trackHeight).toFixed(1)}px)`;
+      railThumb.style.transform = `translate3d(0, ${(ratio * trackHeight).toFixed(1)}px, 0)`;
       ticking = false;
     };
 
@@ -247,25 +258,36 @@
             btn.setAttribute("aria-label", label);
             btn.dataset.tip = label;
             btn.innerHTML = isPeak ? STAR_SVG : '<span class="gh-dot"></span>';
-
-            const showTip = () => {
-              if (!ghTooltip || !ghCalWrap) return;
-              const cellRect = btn.getBoundingClientRect();
-              const wrapRect = ghCalWrap.getBoundingClientRect();
-              ghTooltip.textContent = label;
-              ghTooltip.style.left = `${cellRect.left - wrapRect.left + ghCalWrap.scrollLeft + 9}px`;
-              ghTooltip.style.top = `${cellRect.top - wrapRect.top}px`;
-              ghTooltip.classList.add("is-visible");
-            };
-
-            btn.addEventListener("mouseenter", showTip);
-            btn.addEventListener("focus", showTip);
-            btn.addEventListener("click", showTip);
             frag.appendChild(btn);
           });
         });
 
         ghCalGrid.appendChild(frag);
+
+        const showTipForCell = (btn) => {
+          if (!ghTooltip || !ghCalWrap || !btn) return;
+          const label = btn.dataset.tip;
+          if (!label) return;
+          const cellRect = btn.getBoundingClientRect();
+          const wrapRect = ghCalWrap.getBoundingClientRect();
+          ghTooltip.textContent = label;
+          ghTooltip.style.left = `${cellRect.left - wrapRect.left + ghCalWrap.scrollLeft + 9}px`;
+          ghTooltip.style.top = `${cellRect.top - wrapRect.top}px`;
+          ghTooltip.classList.add("is-visible");
+        };
+
+        ghCalGrid.addEventListener("mouseover", (event) => {
+          const btn = event.target.closest(".gh-cell");
+          if (btn) showTipForCell(btn);
+        });
+        ghCalGrid.addEventListener("focusin", (event) => {
+          const btn = event.target.closest(".gh-cell");
+          if (btn) showTipForCell(btn);
+        });
+        ghCalGrid.addEventListener("click", (event) => {
+          const btn = event.target.closest(".gh-cell");
+          if (btn) showTipForCell(btn);
+        });
         ghCalGrid.addEventListener("mouseleave", () => {
           ghTooltip?.classList.remove("is-visible");
         });

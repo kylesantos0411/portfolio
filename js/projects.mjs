@@ -201,7 +201,32 @@ function renderRibbon() {
   });
 
   bindCaseTriggers(ribbonTrack);
+
+  if (ribbonSegments) {
+    ribbonSegments.innerHTML = allProjects
+      .map(
+        (project, idx) => `
+          <button
+            type="button"
+            class="ribbon-seg ${idx === activeIndex ? "is-active" : ""}"
+            data-seg-index="${idx}"
+            aria-label="Show ${escapeHtml(project.name)}"
+            aria-current="${idx === activeIndex ? "true" : "false"}"
+          ></button>
+        `,
+      )
+      .join("");
+  }
+
   updateRibbonChrome();
+}
+
+if (ribbonSegments) {
+  ribbonSegments.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-seg-index]");
+    if (!btn) return;
+    setRibbonIndex(Number(btn.getAttribute("data-seg-index")), { syncScroll: true });
+  });
 }
 
 function updateRibbonChrome() {
@@ -220,24 +245,11 @@ function updateRibbonChrome() {
   }
 
   if (ribbonSegments) {
-    ribbonSegments.innerHTML = allProjects
-      .map(
-        (project, idx) => `
-          <button
-            type="button"
-            class="ribbon-seg ${idx === activeIndex ? "is-active" : ""}"
-            data-seg-index="${idx}"
-            aria-label="Show ${escapeHtml(project.name)}"
-            aria-current="${idx === activeIndex ? "true" : "false"}"
-          ></button>
-        `,
-      )
-      .join("");
-
     ribbonSegments.querySelectorAll("[data-seg-index]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setRibbonIndex(Number(btn.getAttribute("data-seg-index")), { syncScroll: true });
-      });
+      const idx = Number(btn.getAttribute("data-seg-index"));
+      const isActive = idx === activeIndex;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-current", isActive ? "true" : "false");
     });
   }
 }
@@ -424,7 +436,13 @@ function renderArchive() {
   bindCaseTriggers(archiveGrid);
 }
 
-projectSearch?.addEventListener("input", () => renderArchive());
+if (projectSearch) {
+  let searchTimer = 0;
+  projectSearch.addEventListener("input", () => {
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(renderArchive, 150);
+  });
+}
 
 // =========================================================================
 // Case Study Graph-Paper Modal (<dialog>)
